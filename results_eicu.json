@@ -1,0 +1,1112 @@
+{
+  "dataset": "eICU-CRD v2.0",
+  "generated_utc": "2026-12-25T18:04:42Z",
+  "seed": 20260101,
+  "learner": "HistGradientBoostingClassifier",
+  "intermediate_counted_resistant": false,
+  "cohort": {
+    "unit_stays": 200859,
+    "patients": 139367,
+    "hospitals": 208,
+    "microlab_rows_raw": 16996,
+    "stays_with_any_microlab": 2923,
+    "microlab_rows_with_organism": 12497,
+    "microlab_rows_with_mapped_drug": 7084,
+    "microlab_rows_with_interpretation": 7084,
+    "medication_rows_scanned": 7301853,
+    "exposure_rows_medication": 187719,
+    "infusion_rows_scanned": 4803719,
+    "exposure_rows_infusion": 1561,
+    "exposure_edges": 186464,
+    "distinct_drugs_exposure": 20,
+    "rows_dropped_commensal_rule": 144,
+    "rows_screening_excluded": 0,
+    "rows_dropped_first_isolate_rule": 1399,
+    "first_isolate_removed_pct": 20.2,
+    "intermediate_results": 125,
+    "resistant_pct_if_intermediate_counted_resistant": 21.9,
+    "instances": 5416,
+    "index_cultures": 527,
+    "instance_patients": 458,
+    "instance_unit_stays": 482,
+    "resistant_pct": 20.1,
+    "distinct_organisms": 21,
+    "distinct_drugs_tested": 39
+  },
+  "models": {
+    "M1_marginal_prior": {
+      "n_features": 1,
+      "auroc": 0.725,
+      "auprc": 0.394,
+      "brier": 0.1422,
+      "calibration_intercept": -0.257,
+      "calibration_slope": 0.777
+    },
+    "M2_demographics_site": {
+      "n_features": 7,
+      "auroc": 0.752,
+      "auprc": 0.412,
+      "brier": 0.1435,
+      "calibration_intercept": -0.341,
+      "calibration_slope": 0.631
+    },
+    "M3_exposure": {
+      "n_features": 113,
+      "auroc": 0.748,
+      "auprc": 0.402,
+      "brier": 0.1457,
+      "calibration_intercept": -0.355,
+      "calibration_slope": 0.614
+    },
+    "M4_exposure_plus_history": {
+      "n_features": 114,
+      "auroc": 0.748,
+      "auprc": 0.402,
+      "brier": 0.1457,
+      "calibration_intercept": -0.355,
+      "calibration_slope": 0.614
+    },
+    "M5_full": {
+      "n_features": 115,
+      "auroc": 0.748,
+      "auprc": 0.402,
+      "brier": 0.1457,
+      "calibration_intercept": -0.355,
+      "calibration_slope": 0.614
+    }
+  },
+  "comparisons": {
+    "M4_exposure_plus_history_minus_M2_demographics_site": {
+      "delta_auroc": -0.0034,
+      "ci95_low": -0.0129,
+      "ci95_high": 0.0045
+    },
+    "M3_exposure_minus_M2_demographics_site": {
+      "delta_auroc": -0.0034,
+      "ci95_low": -0.0129,
+      "ci95_high": 0.0045
+    },
+    "M5_full_minus_M4_exposure_plus_history": {
+      "delta_auroc": 0.0,
+      "ci95_low": 0.0,
+      "ci95_high": 0.0
+    }
+  },
+  "top_organisms": {
+    "other": {
+      "n": 1393,
+      "resistant_pct": 21.6
+    },
+    "escherichia coli": {
+      "n": 1258,
+      "resistant_pct": 17.7
+    },
+    "staphylococcus aureus": {
+      "n": 1024,
+      "resistant_pct": 28.7
+    },
+    "klebsiella pneumoniae": {
+      "n": 689,
+      "resistant_pct": 12.2
+    },
+    "pseudomonas aeruginosa": {
+      "n": 319,
+      "resistant_pct": 14.7
+    },
+    "proteus mirabilis indole": {
+      "n": 158,
+      "resistant_pct": 18.4
+    },
+    "enterobacter cloacae": {
+      "n": 105,
+      "resistant_pct": 29.5
+    },
+    "enterococcus faecalis": {
+      "n": 105,
+      "resistant_pct": 21.9
+    },
+    "klebsiella oxytoca": {
+      "n": 79,
+      "resistant_pct": 3.8
+    },
+    "serratia marcescens": {
+      "n": 64,
+      "resistant_pct": 9.4
+    },
+    "streptococcus pneumoniae": {
+      "n": 52,
+      "resistant_pct": 5.8
+    },
+    "enterococcus fecium": {
+      "n": 31,
+      "resistant_pct": 58.1
+    },
+    "streptococcus species other": {
+      "n": 29,
+      "resistant_pct": 0.0
+    },
+    "acinetobacter baumanii": {
+      "n": 28,
+      "resistant_pct": 25.0
+    },
+    "enterobacter species": {
+      "n": 26,
+      "resistant_pct": 11.5
+    },
+    "gram negative rods": {
+      "n": 24,
+      "resistant_pct": 45.8
+    },
+    "haemophilus influenzae": {
+      "n": 13,
+      "resistant_pct": 30.8
+    },
+    "stenotrophomonas maltophila": {
+      "n": 10,
+      "resistant_pct": 0.0
+    }
+  },
+  "by_drug_class": {
+    "aminoglycoside": {
+      "n": 812,
+      "resistant_pct": 8.5
+    },
+    "beta-lactam-inhibitor": {
+      "n": 470,
+      "resistant_pct": 18.5
+    },
+    "carbapenem": {
+      "n": 178,
+      "resistant_pct": 2.8
+    },
+    "cephalosporin-1": {
+      "n": 215,
+      "resistant_pct": 23.3
+    },
+    "cephalosporin-2": {
+      "n": 171,
+      "resistant_pct": 17.0
+    },
+    "cephalosporin-3": {
+      "n": 447,
+      "resistant_pct": 15.4
+    },
+    "cephalosporin-4": {
+      "n": 207,
+      "resistant_pct": 10.6
+    },
+    "fluoroquinolone": {
+      "n": 886,
+      "resistant_pct": 28.3
+    },
+    "folate-inhibitor": {
+      "n": 358,
+      "resistant_pct": 11.5
+    },
+    "glycopeptide": {
+      "n": 249,
+      "resistant_pct": 4.0
+    },
+    "glycylcycline": {
+      "n": 20,
+      "resistant_pct": 15.0
+    },
+    "lincosamide": {
+      "n": 151,
+      "resistant_pct": 34.4
+    },
+    "macrolide": {
+      "n": 221,
+      "resistant_pct": 54.8
+    },
+    "monobactam": {
+      "n": 166,
+      "resistant_pct": 13.3
+    },
+    "nitrofuran": {
+      "n": 102,
+      "resistant_pct": 16.7
+    },
+    "oxazolidinone": {
+      "n": 81,
+      "resistant_pct": 2.5
+    },
+    "penicillin": {
+      "n": 479,
+      "resistant_pct": 46.6
+    },
+    "phenicol": {
+      "n": 17,
+      "resistant_pct": 5.9
+    },
+    "rifamycin": {
+      "n": 33,
+      "resistant_pct": 0.0
+    },
+    "tetracycline": {
+      "n": 153,
+      "resistant_pct": 10.5
+    }
+  },
+  "by_organism_drug": [
+    {
+      "organism": "staphylococcus aureus",
+      "drug": "vancomycin",
+      "n": 131,
+      "resistant_n": 0,
+      "resistant_pct": 0.0
+    },
+    {
+      "organism": "other",
+      "drug": "levofloxacin",
+      "n": 124,
+      "resistant_n": 33,
+      "resistant_pct": 26.6
+    },
+    {
+      "organism": "staphylococcus aureus",
+      "drug": "oxacillin",
+      "n": 113,
+      "resistant_n": 58,
+      "resistant_pct": 51.3
+    },
+    {
+      "organism": "staphylococcus aureus",
+      "drug": "erythromycin",
+      "n": 113,
+      "resistant_n": 74,
+      "resistant_pct": 65.5
+    },
+    {
+      "organism": "escherichia coli",
+      "drug": "gentamicin",
+      "n": 109,
+      "resistant_n": 13,
+      "resistant_pct": 11.9
+    },
+    {
+      "organism": "staphylococcus aureus",
+      "drug": "clindamycin",
+      "n": 107,
+      "resistant_n": 40,
+      "resistant_pct": 37.4
+    },
+    {
+      "organism": "other",
+      "drug": "gentamicin",
+      "n": 105,
+      "resistant_n": 8,
+      "resistant_pct": 7.6
+    },
+    {
+      "organism": "escherichia coli",
+      "drug": "ciprofloxacin",
+      "n": 104,
+      "resistant_n": 36,
+      "resistant_pct": 34.6
+    },
+    {
+      "organism": "escherichia coli",
+      "drug": "ampicillin",
+      "n": 101,
+      "resistant_n": 46,
+      "resistant_pct": 45.5
+    },
+    {
+      "organism": "other",
+      "drug": "trimethoprim-sulfamethoxazole",
+      "n": 100,
+      "resistant_n": 15,
+      "resistant_pct": 15.0
+    },
+    {
+      "organism": "escherichia coli",
+      "drug": "levofloxacin",
+      "n": 94,
+      "resistant_n": 33,
+      "resistant_pct": 35.1
+    },
+    {
+      "organism": "staphylococcus aureus",
+      "drug": "trimethoprim-sulfamethoxazole",
+      "n": 90,
+      "resistant_n": 4,
+      "resistant_pct": 4.4
+    },
+    {
+      "organism": "other",
+      "drug": "ciprofloxacin",
+      "n": 88,
+      "resistant_n": 25,
+      "resistant_pct": 28.4
+    },
+    {
+      "organism": "staphylococcus aureus",
+      "drug": "levofloxacin",
+      "n": 88,
+      "resistant_n": 34,
+      "resistant_pct": 38.6
+    },
+    {
+      "organism": "staphylococcus aureus",
+      "drug": "tetracycline",
+      "n": 84,
+      "resistant_n": 4,
+      "resistant_pct": 4.8
+    },
+    {
+      "organism": "escherichia coli",
+      "drug": "cefazolin",
+      "n": 80,
+      "resistant_n": 12,
+      "resistant_pct": 15.0
+    },
+    {
+      "organism": "escherichia coli",
+      "drug": "trimethoprim-sulfamethoxazole",
+      "n": 79,
+      "resistant_n": 10,
+      "resistant_pct": 12.7
+    },
+    {
+      "organism": "escherichia coli",
+      "drug": "tobramycin",
+      "n": 79,
+      "resistant_n": 7,
+      "resistant_pct": 8.9
+    },
+    {
+      "organism": "escherichia coli",
+      "drug": "ceftriaxone",
+      "n": 77,
+      "resistant_n": 9,
+      "resistant_pct": 11.7
+    },
+    {
+      "organism": "other",
+      "drug": "ceftriaxone",
+      "n": 72,
+      "resistant_n": 13,
+      "resistant_pct": 18.1
+    },
+    {
+      "organism": "escherichia coli",
+      "drug": "piperacillin-tazobactam",
+      "n": 63,
+      "resistant_n": 1,
+      "resistant_pct": 1.6
+    },
+    {
+      "organism": "other",
+      "drug": "vancomycin",
+      "n": 63,
+      "resistant_n": 1,
+      "resistant_pct": 1.6
+    },
+    {
+      "organism": "klebsiella pneumoniae",
+      "drug": "ciprofloxacin",
+      "n": 61,
+      "resistant_n": 5,
+      "resistant_pct": 8.2
+    },
+    {
+      "organism": "other",
+      "drug": "ampicillin",
+      "n": 60,
+      "resistant_n": 32,
+      "resistant_pct": 53.3
+    },
+    {
+      "organism": "klebsiella pneumoniae",
+      "drug": "gentamicin",
+      "n": 60,
+      "resistant_n": 2,
+      "resistant_pct": 3.3
+    },
+    {
+      "organism": "escherichia coli",
+      "drug": "cefepime",
+      "n": 58,
+      "resistant_n": 8,
+      "resistant_pct": 13.8
+    },
+    {
+      "organism": "klebsiella pneumoniae",
+      "drug": "levofloxacin",
+      "n": 58,
+      "resistant_n": 4,
+      "resistant_pct": 6.9
+    },
+    {
+      "organism": "other",
+      "drug": "erythromycin",
+      "n": 57,
+      "resistant_n": 27,
+      "resistant_pct": 47.4
+    },
+    {
+      "organism": "other",
+      "drug": "ampicillin-sulbactam",
+      "n": 57,
+      "resistant_n": 22,
+      "resistant_pct": 38.6
+    },
+    {
+      "organism": "staphylococcus aureus",
+      "drug": "linezolid",
+      "n": 55,
+      "resistant_n": 1,
+      "resistant_pct": 1.8
+    },
+    {
+      "organism": "other",
+      "drug": "tobramycin",
+      "n": 54,
+      "resistant_n": 4,
+      "resistant_pct": 7.4
+    },
+    {
+      "organism": "escherichia coli",
+      "drug": "ampicillin-sulbactam",
+      "n": 53,
+      "resistant_n": 14,
+      "resistant_pct": 26.4
+    },
+    {
+      "organism": "staphylococcus aureus",
+      "drug": "ciprofloxacin",
+      "n": 52,
+      "resistant_n": 32,
+      "resistant_pct": 61.5
+    },
+    {
+      "organism": "klebsiella pneumoniae",
+      "drug": "tobramycin",
+      "n": 52,
+      "resistant_n": 3,
+      "resistant_pct": 5.8
+    },
+    {
+      "organism": "escherichia coli",
+      "drug": "aztreonam",
+      "n": 49,
+      "resistant_n": 7,
+      "resistant_pct": 14.3
+    },
+    {
+      "organism": "staphylococcus aureus",
+      "drug": "gentamicin",
+      "n": 49,
+      "resistant_n": 5,
+      "resistant_pct": 10.2
+    },
+    {
+      "organism": "escherichia coli",
+      "drug": "nitrofurantoin",
+      "n": 48,
+      "resistant_n": 2,
+      "resistant_pct": 4.2
+    },
+    {
+      "organism": "klebsiella pneumoniae",
+      "drug": "trimethoprim-sulfamethoxazole",
+      "n": 48,
+      "resistant_n": 5,
+      "resistant_pct": 10.4
+    },
+    {
+      "organism": "klebsiella pneumoniae",
+      "drug": "ceftriaxone",
+      "n": 48,
+      "resistant_n": 4,
+      "resistant_pct": 8.3
+    },
+    {
+      "organism": "pseudomonas aeruginosa",
+      "drug": "tobramycin",
+      "n": 47,
+      "resistant_n": 4,
+      "resistant_pct": 8.5
+    },
+    {
+      "organism": "escherichia coli",
+      "drug": "ceftazidime",
+      "n": 46,
+      "resistant_n": 9,
+      "resistant_pct": 19.6
+    },
+    {
+      "organism": "other",
+      "drug": "cefepime",
+      "n": 46,
+      "resistant_n": 3,
+      "resistant_pct": 6.5
+    },
+    {
+      "organism": "pseudomonas aeruginosa",
+      "drug": "gentamicin",
+      "n": 45,
+      "resistant_n": 4,
+      "resistant_pct": 8.9
+    },
+    {
+      "organism": "other",
+      "drug": "piperacillin-tazobactam",
+      "n": 44,
+      "resistant_n": 2,
+      "resistant_pct": 4.5
+    },
+    {
+      "organism": "other",
+      "drug": "penicillin",
+      "n": 43,
+      "resistant_n": 17,
+      "resistant_pct": 39.5
+    },
+    {
+      "organism": "other",
+      "drug": "ceftazidime",
+      "n": 43,
+      "resistant_n": 4,
+      "resistant_pct": 9.3
+    },
+    {
+      "organism": "klebsiella pneumoniae",
+      "drug": "piperacillin-tazobactam",
+      "n": 42,
+      "resistant_n": 3,
+      "resistant_pct": 7.1
+    },
+    {
+      "organism": "escherichia coli",
+      "drug": "amikacin",
+      "n": 42,
+      "resistant_n": 2,
+      "resistant_pct": 4.8
+    },
+    {
+      "organism": "other",
+      "drug": "tetracycline",
+      "n": 42,
+      "resistant_n": 4,
+      "resistant_pct": 9.5
+    },
+    {
+      "organism": "escherichia coli",
+      "drug": "cefoxitin",
+      "n": 41,
+      "resistant_n": 0,
+      "resistant_pct": 0.0
+    },
+    {
+      "organism": "klebsiella pneumoniae",
+      "drug": "cefazolin",
+      "n": 41,
+      "resistant_n": 6,
+      "resistant_pct": 14.6
+    },
+    {
+      "organism": "other",
+      "drug": "clindamycin",
+      "n": 40,
+      "resistant_n": 12,
+      "resistant_pct": 30.0
+    },
+    {
+      "organism": "staphylococcus aureus",
+      "drug": "cefazolin",
+      "n": 40,
+      "resistant_n": 16,
+      "resistant_pct": 40.0
+    },
+    {
+      "organism": "pseudomonas aeruginosa",
+      "drug": "levofloxacin",
+      "n": 40,
+      "resistant_n": 11,
+      "resistant_pct": 27.5
+    },
+    {
+      "organism": "other",
+      "drug": "aztreonam",
+      "n": 40,
+      "resistant_n": 4,
+      "resistant_pct": 10.0
+    },
+    {
+      "organism": "pseudomonas aeruginosa",
+      "drug": "ciprofloxacin",
+      "n": 38,
+      "resistant_n": 9,
+      "resistant_pct": 23.7
+    },
+    {
+      "organism": "other",
+      "drug": "cefazolin",
+      "n": 37,
+      "resistant_n": 12,
+      "resistant_pct": 32.4
+    },
+    {
+      "organism": "other",
+      "drug": "oxacillin",
+      "n": 36,
+      "resistant_n": 16,
+      "resistant_pct": 44.4
+    },
+    {
+      "organism": "klebsiella pneumoniae",
+      "drug": "ampicillin-sulbactam",
+      "n": 36,
+      "resistant_n": 5,
+      "resistant_pct": 13.9
+    },
+    {
+      "organism": "klebsiella pneumoniae",
+      "drug": "aztreonam",
+      "n": 36,
+      "resistant_n": 4,
+      "resistant_pct": 11.1
+    },
+    {
+      "organism": "klebsiella pneumoniae",
+      "drug": "cefepime",
+      "n": 35,
+      "resistant_n": 3,
+      "resistant_pct": 8.6
+    },
+    {
+      "organism": "pseudomonas aeruginosa",
+      "drug": "cefepime",
+      "n": 35,
+      "resistant_n": 4,
+      "resistant_pct": 11.4
+    },
+    {
+      "organism": "other",
+      "drug": "cefuroxime",
+      "n": 34,
+      "resistant_n": 10,
+      "resistant_pct": 29.4
+    },
+    {
+      "organism": "escherichia coli",
+      "drug": "ertapenem",
+      "n": 34,
+      "resistant_n": 1,
+      "resistant_pct": 2.9
+    },
+    {
+      "organism": "pseudomonas aeruginosa",
+      "drug": "ceftazidime",
+      "n": 30,
+      "resistant_n": 4,
+      "resistant_pct": 13.3
+    },
+    {
+      "organism": "pseudomonas aeruginosa",
+      "drug": "piperacillin-tazobactam",
+      "n": 30,
+      "resistant_n": 3,
+      "resistant_pct": 10.0
+    },
+    {
+      "organism": "other",
+      "drug": "ertapenem",
+      "n": 29,
+      "resistant_n": 0,
+      "resistant_pct": 0.0
+    },
+    {
+      "organism": "escherichia coli",
+      "drug": "imipenem",
+      "n": 28,
+      "resistant_n": 0,
+      "resistant_pct": 0.0
+    },
+    {
+      "organism": "other",
+      "drug": "amoxicillin-clavulanate",
+      "n": 27,
+      "resistant_n": 7,
+      "resistant_pct": 25.9
+    },
+    {
+      "organism": "klebsiella pneumoniae",
+      "drug": "ceftazidime",
+      "n": 25,
+      "resistant_n": 3,
+      "resistant_pct": 12.0
+    },
+    {
+      "organism": "enterococcus faecalis",
+      "drug": "vancomycin",
+      "n": 24,
+      "resistant_n": 4,
+      "resistant_pct": 16.7
+    },
+    {
+      "organism": "enterococcus faecalis",
+      "drug": "ampicillin",
+      "n": 23,
+      "resistant_n": 1,
+      "resistant_pct": 4.3
+    },
+    {
+      "organism": "other",
+      "drug": "nitrofurantoin",
+      "n": 23,
+      "resistant_n": 5,
+      "resistant_pct": 21.7
+    },
+    {
+      "organism": "staphylococcus aureus",
+      "drug": "rifampin",
+      "n": 22,
+      "resistant_n": 0,
+      "resistant_pct": 0.0
+    },
+    {
+      "organism": "klebsiella pneumoniae",
+      "drug": "cefoxitin",
+      "n": 21,
+      "resistant_n": 1,
+      "resistant_pct": 4.8
+    },
+    {
+      "organism": "other",
+      "drug": "azithromycin",
+      "n": 20,
+      "resistant_n": 9,
+      "resistant_pct": 45.0
+    },
+    {
+      "organism": "klebsiella pneumoniae",
+      "drug": "amikacin",
+      "n": 19,
+      "resistant_n": 0,
+      "resistant_pct": 0.0
+    },
+    {
+      "organism": "pseudomonas aeruginosa",
+      "drug": "imipenem",
+      "n": 19,
+      "resistant_n": 2,
+      "resistant_pct": 10.5
+    },
+    {
+      "organism": "escherichia coli",
+      "drug": "cefuroxime",
+      "n": 18,
+      "resistant_n": 3,
+      "resistant_pct": 16.7
+    },
+    {
+      "organism": "klebsiella pneumoniae",
+      "drug": "imipenem",
+      "n": 17,
+      "resistant_n": 1,
+      "resistant_pct": 5.9
+    },
+    {
+      "organism": "klebsiella pneumoniae",
+      "drug": "ertapenem",
+      "n": 17,
+      "resistant_n": 0,
+      "resistant_pct": 0.0
+    },
+    {
+      "organism": "enterococcus faecalis",
+      "drug": "penicillin",
+      "n": 17,
+      "resistant_n": 2,
+      "resistant_pct": 11.8
+    },
+    {
+      "organism": "escherichia coli",
+      "drug": "amoxicillin-clavulanate",
+      "n": 17,
+      "resistant_n": 4,
+      "resistant_pct": 23.5
+    },
+    {
+      "organism": "klebsiella pneumoniae",
+      "drug": "ampicillin",
+      "n": 17,
+      "resistant_n": 16,
+      "resistant_pct": 94.1
+    },
+    {
+      "organism": "other",
+      "drug": "linezolid",
+      "n": 17,
+      "resistant_n": 0,
+      "resistant_pct": 0.0
+    },
+    {
+      "organism": "other",
+      "drug": "clarithromycin",
+      "n": 17,
+      "resistant_n": 8,
+      "resistant_pct": 47.1
+    },
+    {
+      "organism": "staphylococcus aureus",
+      "drug": "ceftriaxone",
+      "n": 17,
+      "resistant_n": 4,
+      "resistant_pct": 23.5
+    },
+    {
+      "organism": "pseudomonas aeruginosa",
+      "drug": "amikacin",
+      "n": 17,
+      "resistant_n": 3,
+      "resistant_pct": 17.6
+    },
+    {
+      "organism": "staphylococcus aureus",
+      "drug": "amoxicillin-clavulanate",
+      "n": 16,
+      "resistant_n": 5,
+      "resistant_pct": 31.2
+    },
+    {
+      "organism": "klebsiella pneumoniae",
+      "drug": "nitrofurantoin",
+      "n": 15,
+      "resistant_n": 6,
+      "resistant_pct": 40.0
+    },
+    {
+      "organism": "staphylococcus aureus",
+      "drug": "ampicillin-sulbactam",
+      "n": 15,
+      "resistant_n": 5,
+      "resistant_pct": 33.3
+    },
+    {
+      "organism": "pseudomonas aeruginosa",
+      "drug": "aztreonam",
+      "n": 15,
+      "resistant_n": 2,
+      "resistant_pct": 13.3
+    },
+    {
+      "organism": "other",
+      "drug": "imipenem",
+      "n": 14,
+      "resistant_n": 0,
+      "resistant_pct": 0.0
+    },
+    {
+      "organism": "proteus mirabilis indole",
+      "drug": "gentamicin",
+      "n": 14,
+      "resistant_n": 3,
+      "resistant_pct": 21.4
+    },
+    {
+      "organism": "other",
+      "drug": "amikacin",
+      "n": 14,
+      "resistant_n": 0,
+      "resistant_pct": 0.0
+    },
+    {
+      "organism": "proteus mirabilis indole",
+      "drug": "ciprofloxacin",
+      "n": 13,
+      "resistant_n": 5,
+      "resistant_pct": 38.5
+    },
+    {
+      "organism": "proteus mirabilis indole",
+      "drug": "ceftriaxone",
+      "n": 13,
+      "resistant_n": 1,
+      "resistant_pct": 7.7
+    },
+    {
+      "organism": "enterobacter cloacae",
+      "drug": "ciprofloxacin",
+      "n": 12,
+      "resistant_n": 2,
+      "resistant_pct": 16.7
+    },
+    {
+      "organism": "escherichia coli",
+      "drug": "tetracycline",
+      "n": 12,
+      "resistant_n": 1,
+      "resistant_pct": 8.3
+    },
+    {
+      "organism": "proteus mirabilis indole",
+      "drug": "ampicillin-sulbactam",
+      "n": 12,
+      "resistant_n": 1,
+      "resistant_pct": 8.3
+    },
+    {
+      "organism": "proteus mirabilis indole",
+      "drug": "levofloxacin",
+      "n": 12,
+      "resistant_n": 4,
+      "resistant_pct": 33.3
+    },
+    {
+      "organism": "enterococcus faecalis",
+      "drug": "ciprofloxacin",
+      "n": 11,
+      "resistant_n": 6,
+      "resistant_pct": 54.5
+    },
+    {
+      "organism": "streptococcus pneumoniae",
+      "drug": "vancomycin",
+      "n": 11,
+      "resistant_n": 0,
+      "resistant_pct": 0.0
+    },
+    {
+      "organism": "klebsiella pneumoniae",
+      "drug": "amoxicillin-clavulanate",
+      "n": 11,
+      "resistant_n": 1,
+      "resistant_pct": 9.1
+    },
+    {
+      "organism": "enterobacter cloacae",
+      "drug": "gentamicin",
+      "n": 11,
+      "resistant_n": 1,
+      "resistant_pct": 9.1
+    },
+    {
+      "organism": "other",
+      "drug": "chloramphenicol",
+      "n": 11,
+      "resistant_n": 1,
+      "resistant_pct": 9.1
+    },
+    {
+      "organism": "proteus mirabilis indole",
+      "drug": "tobramycin",
+      "n": 11,
+      "resistant_n": 1,
+      "resistant_pct": 9.1
+    },
+    {
+      "organism": "klebsiella pneumoniae",
+      "drug": "cefuroxime",
+      "n": 10,
+      "resistant_n": 4,
+      "resistant_pct": 40.0
+    },
+    {
+      "organism": "other",
+      "drug": "rifampin",
+      "n": 10,
+      "resistant_n": 0,
+      "resistant_pct": 0.0
+    },
+    {
+      "organism": "other",
+      "drug": "cefoxitin",
+      "n": 10,
+      "resistant_n": 2,
+      "resistant_pct": 20.0
+    },
+    {
+      "organism": "proteus mirabilis indole",
+      "drug": "cefazolin",
+      "n": 10,
+      "resistant_n": 1,
+      "resistant_pct": 10.0
+    },
+    {
+      "organism": "proteus mirabilis indole",
+      "drug": "ampicillin",
+      "n": 10,
+      "resistant_n": 2,
+      "resistant_pct": 20.0
+    },
+    {
+      "organism": "proteus mirabilis indole",
+      "drug": "trimethoprim-sulfamethoxazole",
+      "n": 10,
+      "resistant_n": 5,
+      "resistant_pct": 50.0
+    },
+    {
+      "organism": "staphylococcus aureus",
+      "drug": "penicillin",
+      "n": 10,
+      "resistant_n": 7,
+      "resistant_pct": 70.0
+    }
+  ],
+  "by_unit_type": {
+    "CCU-CTICU": {
+      "n": 91,
+      "resistant_pct": 18.7
+    },
+    "Cardiac ICU": {
+      "n": 254,
+      "resistant_pct": 16.9
+    },
+    "MICU": {
+      "n": 29,
+      "resistant_pct": 20.7
+    },
+    "Med-Surg ICU": {
+      "n": 4684,
+      "resistant_pct": 20.3
+    },
+    "Neuro ICU": {
+      "n": 116,
+      "resistant_pct": 12.9
+    },
+    "SICU": {
+      "n": 242,
+      "resistant_pct": 24.0
+    }
+  },
+  "by_site": {
+    "blood": {
+      "n": 670,
+      "resistant_pct": 19.9
+    },
+    "other": {
+      "n": 786,
+      "resistant_pct": 21.6
+    },
+    "respiratory": {
+      "n": 1991,
+      "resistant_pct": 20.2
+    },
+    "urine": {
+      "n": 1793,
+      "resistant_pct": 18.5
+    },
+    "wound": {
+      "n": 173,
+      "resistant_pct": 31.2
+    }
+  },
+  "min_cell_suppressed_below": 10,
+  "runtime_s": 78.7,
+  "deviations": [
+    "eICU-CRD stores relative offsets in minutes; all times are hospital-relative minutes (offset - hospitaladmitoffset), not wall-clock timestamps.",
+    "microLab carries no result or report time, so the result-visible time rho and the report-delay analysis reported for MIMIC-IV are not computable here.",
+    "No EMAR equivalent exists. Exposure edges come from medication rows with drugordercancelled = No, plus infusionDrug. The order-to-administration gap is therefore not measurable and the 8.2% never-administered figure has no eICU counterpart.",
+    "Intermediate results are excluded, as in the MIMIC-IV primary configuration; the resistant share with intermediate counted as resistant is in the cohort block.",
+    "First-isolate rule applied per organism per hospital stay (patienthealthsystemstayid), the admission-level rule of the MIMIC-IV primary configuration. Exposure and prior-result features use the same hospital stay only, because offsets of different stays share no common clock.",
+    "All five models are gradient-boosting classifiers (HistGradientBoostingClassifier) evaluated out of fold with folds grouped on uniquepid.",
+    "Commensal rule requires two separate blood draws within the same patienthealthsystemstayid.",
+    "Patient identity is uniquepid; the same patient may appear at several hospitalid values, and folds are grouped on uniquepid.",
+    "lab was pulled for 20 analytes only; no laboratory feature enters the models in this run."
+  ]
+}

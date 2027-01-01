@@ -1,0 +1,3038 @@
+{
+ "site": "MIMIC-IV v3.1",
+ "created": "2026-12-16 21:23:19",
+ "runtime_minutes": 7.6,
+ "config_main": {
+  "exposure": "emar",
+  "intermediate_ns": false,
+  "first_isolate": "admission",
+  "commensal": "nhsn",
+  "window": "admission",
+  "rho": "storetime"
+ },
+ "min_cell_size_for_shared_tables": 10,
+ "notes": [
+  "Exposure is read from emar (medication, event_txt). emar_detail was not used.",
+  "chartevents was limited to vital-sign items at download; vitals are 24 h means before the index culture.",
+  "MIMIC-IV dates are shifted per patient, so the organism-drug prior is restricted to training patients (patient-grouped five-fold target encoding inside the training set) and not by calendar time across patients. The report-time rule is applied within each patient's own history.",
+  "Commensal rule: CoNS and listed commensals from blood need two separately collected blood specimens on the same or consecutive days; catheter tips need a qualifying blood isolate in the admission; CoNS from other sites are excluded; other commensals from non-blood sites are kept.",
+  "First-isolate ordering is computed over non-screening isolates."
+ ],
+ "cohort_attrition": [
+  {
+   "step": "0 all ICU stays",
+   "icu_stays": 94458,
+   "admissions": 85242,
+   "patients": 65366
+  },
+  {
+   "step": "1 ICU stay of at least 24 h",
+   "icu_stays": 74829,
+   "admissions": 68546,
+   "patients": 54551
+  },
+  {
+   "step": "2 admission has eMAR records",
+   "icu_stays": 45393,
+   "admissions": 41272,
+   "patients": 34211
+  },
+  {
+   "step": "3 non-screening culture with an organism collected in the ICU stay",
+   "icu_stays": 7347,
+   "admissions": 7004,
+   "patients": 6403
+  },
+  {
+   "step": "4 at least one index culture (first isolate with S or R result)",
+   "icu_stays": 4747,
+   "admissions": 4655,
+   "patients": 4314
+  }
+ ],
+ "rule_effects": {
+  "micro_rows_total": 3988224,
+  "micro_specimens_total": 1924289,
+  "micro_specimens_no_organism_noninformative": 1622481,
+  "micro_organism_rows_no_collection_time_excluded": 142411,
+  "micro_specimens_no_collection_time_excluded": 23639,
+  "micro_rows_missing_hadm": 862154,
+  "micro_rows_hadm_assigned_by_time": 319990,
+  "micro_rows_catchall_organism_excluded": 107067,
+  "micro_isolates_catchall_organism_excluded": 102820,
+  "inputevents_used": 1,
+  "result_rows_report_before_collection_excluded": 0,
+  "isolates_before_commensal_rule": 230182,
+  "cons_isolates_total": 21690,
+  "cons_isolates_kept": 2758,
+  "cons_isolates_removed": 18932,
+  "other_commensal_isolates_kept": 8648,
+  "other_commensal_isolates_removed": 2049,
+  "result_rows_unmapped_antibiotic": 197,
+  "duplicate_result_rows_collapsed": 73760,
+  "result_edges_using_72h_fallback": 16,
+  "clinical_isolates_total": 204805,
+  "clinical_isolates_removed_by_first_isolate_rule": 107441,
+  "emar_antibiotic_rows": 1400825,
+  "emar_antibiotic_rows_not_given_no_edge": 94788,
+  "emar_antibiotic_rows_topical_excluded": 41565,
+  "inputevents_antibiotic_rows": 1198497,
+  "inputevents_antibiotic_rows_unmapped": 616599,
+  "inputevents_rows_dropped_emar_within_1h": 229287,
+  "history_results_collected_before_tstar_but_stored_after": 8140,
+  "visibility_violations": 0,
+  "index_cultures_with_any_prior_exposure": 3976,
+  "index_cultures_with_any_visible_prior_result": 744,
+  "exposures_in_admission_window": 90997,
+  "exposures_before_icu_added_by_admission_window": 32809,
+  "isolates_in_admission_window": 4996,
+  "isolates_before_icu_added_by_admission_window": 2028,
+  "antibiotic_orders_in_cohort": 231218,
+  "antibiotic_orders_with_no_eMAR_administration_of_that_drug_in_admission": 18975,
+  "admission_drug_pairs_ordered": 97055,
+  "admission_drug_pairs_ordered_never_administered": 10419,
+  "emar_rows_hadm_assigned_by_time": 7420,
+  "exposure_events_outside_admission_window_excluded": 756,
+  "cultures_outside_admission_window_excluded": 28
+ },
+ "report_delay_by_specimen": [
+  {
+   "specimen_type": "ALL POSITIVE SPECIMENS",
+   "n_specimens": 194064,
+   "median_h": 68.9,
+   "q25_h": 47.2,
+   "q75_h": 99.3,
+   "p90_h": 147.16666666666666,
+   "pct_stored_within_48h": 26.958632203809053,
+   "pct_stored_within_72h": 55.68163080220958,
+   "pct_stored_after_72h": 44.31836919779042
+  },
+  {
+   "specimen_type": "URINE",
+   "n_specimens": 75210,
+   "median_h": 50.233333333333334,
+   "q25_h": 44.166666666666664,
+   "q75_h": 69.1,
+   "p90_h": 91.2,
+   "pct_stored_within_48h": 41.554314585826354,
+   "pct_stored_within_72h": 79.17298231618136,
+   "pct_stored_after_72h": 20.827017683818642
+  },
+  {
+   "specimen_type": "BLOOD CULTURE",
+   "n_specimens": 32957,
+   "median_h": 137.33333333333334,
+   "q25_h": 82.73333333333333,
+   "q75_h": 148.06666666666666,
+   "p90_h": 159.1,
+   "pct_stored_within_48h": 0.2336377704281336,
+   "pct_stored_within_72h": 17.3377431198228,
+   "pct_stored_after_72h": 82.6622568801772
+  },
+  {
+   "specimen_type": "SWAB",
+   "n_specimens": 23389,
+   "median_h": 72.3,
+   "q25_h": 49.333333333333336,
+   "q75_h": 97.95,
+   "p90_h": 142.65333333333334,
+   "pct_stored_within_48h": 22.318183761597332,
+   "pct_stored_within_72h": 49.33943306682629,
+   "pct_stored_after_72h": 50.66056693317371
+  },
+  {
+   "specimen_type": "SPUTUM",
+   "n_specimens": 10592,
+   "median_h": 74.56666666666666,
+   "q25_h": 57.912499999999994,
+   "q75_h": 104.45,
+   "p90_h": 213.92666666666665,
+   "pct_stored_within_48h": 11.773036253776436,
+   "pct_stored_within_72h": 45.37386706948641,
+   "pct_stored_after_72h": 54.62613293051359
+  },
+  {
+   "specimen_type": "TISSUE",
+   "n_specimens": 9645,
+   "median_h": 93.91666666666667,
+   "q25_h": 71.83333333333333,
+   "q75_h": 136.86666666666667,
+   "p90_h": 191.91333333333336,
+   "pct_stored_within_48h": 0.15552099533437014,
+   "pct_stored_within_72h": 25.578019699326077,
+   "pct_stored_after_72h": 74.42198030067392
+  },
+  {
+   "specimen_type": "STOOL",
+   "n_specimens": 6407,
+   "median_h": 17.716666666666665,
+   "q25_h": 10.183333333333334,
+   "q75_h": 26.875,
+   "p90_h": 75.18000000000002,
+   "pct_stored_within_48h": 84.18916809739348,
+   "pct_stored_within_72h": 89.26174496644296,
+   "pct_stored_after_72h": 10.738255033557047
+  },
+  {
+   "specimen_type": "ABSCESS",
+   "n_specimens": 5584,
+   "median_h": 93.50833333333333,
+   "q25_h": 70.86666666666666,
+   "q75_h": 139.89166666666665,
+   "p90_h": 174.84499999999997,
+   "pct_stored_within_48h": 3.080229226361032,
+   "pct_stored_within_72h": 28.724928366762175,
+   "pct_stored_after_72h": 71.27507163323781
+  },
+  {
+   "specimen_type": "MRSA SCREEN",
+   "n_specimens": 3719,
+   "median_h": 37.56666666666667,
+   "q25_h": 30.133333333333333,
+   "q75_h": 46.9,
+   "p90_h": 92.67333333333335,
+   "pct_stored_within_48h": 76.20328045173433,
+   "pct_stored_within_72h": 84.56574347942995,
+   "pct_stored_after_72h": 15.434256520570045
+  },
+  {
+   "specimen_type": "STAPH AUREUS SWAB",
+   "n_specimens": 3189,
+   "median_h": 69.61666666666666,
+   "q25_h": 49.18333333333333,
+   "q75_h": 76.15,
+   "p90_h": 93.67000000000002,
+   "pct_stored_within_48h": 22.389463781749765,
+   "pct_stored_within_72h": 63.12323612417686,
+   "pct_stored_after_72h": 36.876763875823144
+  },
+  {
+   "specimen_type": "BRONCHOALVEOLAR LAVAGE",
+   "n_specimens": 2993,
+   "median_h": 72.05,
+   "q25_h": 50.65,
+   "q75_h": 117.75,
+   "p90_h": 365.1,
+   "pct_stored_within_48h": 18.309388573337788,
+   "pct_stored_within_72h": 49.88306047444036,
+   "pct_stored_after_72h": 50.11693952555964
+  },
+  {
+   "specimen_type": "ANORECTAL/VAGINAL",
+   "n_specimens": 2882,
+   "median_h": 44.80833333333334,
+   "q25_h": 27.583333333333332,
+   "q75_h": 51.516666666666666,
+   "p90_h": 88.31666666666666,
+   "pct_stored_within_48h": 64.92019430950728,
+   "pct_stored_within_72h": 86.25954198473282,
+   "pct_stored_after_72h": 13.740458015267176
+  },
+  {
+   "specimen_type": "THROAT FOR STREP",
+   "n_specimens": 1774,
+   "median_h": 49.03333333333333,
+   "q25_h": 43.02083333333333,
+   "q75_h": 69.02916666666667,
+   "p90_h": 76.69000000000001,
+   "pct_stored_within_48h": 46.05411499436302,
+   "pct_stored_within_72h": 83.4836527621195,
+   "pct_stored_after_72h": 16.516347237880495
+  },
+  {
+   "specimen_type": "PERITONEAL FLUID",
+   "n_specimens": 1626,
+   "median_h": 97.83333333333333,
+   "q25_h": 74.62083333333334,
+   "q75_h": 144.02083333333331,
+   "p90_h": 216.30833333333334,
+   "pct_stored_within_48h": 0.12300123001230012,
+   "pct_stored_within_72h": 19.06519065190652,
+   "pct_stored_after_72h": 80.93480934809348
+  },
+  {
+   "specimen_type": "FLUID,OTHER",
+   "n_specimens": 1330,
+   "median_h": 92.69166666666666,
+   "q25_h": 71.03333333333333,
+   "q75_h": 123.27916666666667,
+   "p90_h": 187.23000000000002,
+   "pct_stored_within_48h": 0.4511278195488722,
+   "pct_stored_within_72h": 27.969924812030072,
+   "pct_stored_after_72h": 72.03007518796993
+  },
+  {
+   "specimen_type": "BRONCHIAL WASHINGS",
+   "n_specimens": 1270,
+   "median_h": 73.95,
+   "q25_h": 56.2375,
+   "q75_h": 119.35416666666667,
+   "p90_h": 362.7133333333334,
+   "pct_stored_within_48h": 15.354330708661418,
+   "pct_stored_within_72h": 45.03937007874016,
+   "pct_stored_after_72h": 54.96062992125984
+  }
+ ],
+ "graph_statistics": [
+  {
+   "statistic": "patient_nodes",
+   "value": 34211.0
+  },
+  {
+   "statistic": "organism_nodes",
+   "value": 382.0
+  },
+  {
+   "statistic": "drug_nodes",
+   "value": 54.0
+  },
+  {
+   "statistic": "admissions_in_graph",
+   "value": 41272.0
+  },
+  {
+   "statistic": "EXPOSED_TO_edges",
+   "value": 875946.0
+  },
+  {
+   "statistic": "EXPOSED_TO_edges_from_eMAR",
+   "value": 793500.0
+  },
+  {
+   "statistic": "EXPOSED_TO_edges_from_inputevents",
+   "value": 82446.0
+  },
+  {
+   "statistic": "EXPOSED_TO_edges_from_orders",
+   "value": 0.0
+  },
+  {
+   "statistic": "INFECTED_BY_edges",
+   "value": 33013.0
+  },
+  {
+   "statistic": "INFECTED_BY_edges_from_screens",
+   "value": 1037.0
+  },
+  {
+   "statistic": "RESISTANT_TO_edges",
+   "value": 33272.0
+  },
+  {
+   "statistic": "SUSCEPTIBLE_TO_edges",
+   "value": 124277.0
+  },
+  {
+   "statistic": "intermediate_results_not_in_graph_edges",
+   "value": 5047.0
+  },
+  {
+   "statistic": "prediction_instances",
+   "value": 50622.0
+  },
+  {
+   "statistic": "index_cultures",
+   "value": 5506.0
+  },
+  {
+   "statistic": "patients_with_instances",
+   "value": 4314.0
+  },
+  {
+   "statistic": "instance_resistant_fraction",
+   "value": 0.1904
+  },
+  {
+   "statistic": "mean_exposure_edges_per_patient",
+   "value": 25.6042
+  },
+  {
+   "statistic": "mean_culture_edges_per_patient",
+   "value": 0.965
+  },
+  {
+   "statistic": "distinct_organism_drug_pairs_with_results",
+   "value": 1731.0
+  },
+  {
+   "statistic": "organism_drug_bipartite_density",
+   "value": 0.0839
+  }
+ ],
+ "validation_checks": [
+  {
+   "check": "schema_edges_with_missing_endpoint",
+   "violations": 0
+  },
+  {
+   "check": "temporal_exposure_edges_outside_admission",
+   "violations": 0
+  },
+  {
+   "check": "temporal_culture_edges_outside_admission",
+   "violations": 0
+  },
+  {
+   "check": "temporal_result_edges_report_before_collection",
+   "violations": 0
+  },
+  {
+   "check": "visibility_violations_in_features",
+   "violations": 0
+  }
+ ],
+ "proxy_task_patient_split": {
+  "info": {
+   "n_train_instances": 35591,
+   "n_test_instances": 15031,
+   "n_train_patients": 3020,
+   "n_test_patients": 1294,
+   "prevalence_train": 0.19108763451434352,
+   "prevalence_test": 0.1888763222673142,
+   "n_bootstrap": 5000
+  },
+  "models": {
+   "M1_tabular_LR": {
+    "point": {
+     "auroc": 0.8017969387764535,
+     "auprc": 0.4922779908152397,
+     "brier": 0.12376972784617027,
+     "accuracy": 0.7827822500166323,
+     "precision": 0.4438883034773446,
+     "recall": 0.5935188446636139,
+     "specificity": 0.8268536745406824,
+     "f1": 0.507912584777694
+    },
+    "threshold": 0.2607692603852621,
+    "ci95": {
+     "auroc": [
+      0.7880943294186035,
+      0.8148692323818879
+     ],
+     "auprc": [
+      0.46224444912212403,
+      0.5226658217320422
+     ],
+     "brier": [
+      0.11690244539557663,
+      0.13091145363690893
+     ],
+     "accuracy": [
+      0.7714549210542015,
+      0.7935995750812126
+     ],
+     "precision": [
+      0.4182797959885774,
+      0.4687019344572168
+     ],
+     "recall": [
+      0.5630289538865064,
+      0.6242306092293786
+     ],
+     "specificity": [
+      0.813506460309757,
+      0.8393588629885925
+     ],
+     "f1": [
+      0.4846780587100921,
+      0.5295644259579976
+     ]
+    }
+   },
+   "M2_tabular_LR_prior": {
+    "point": {
+     "auroc": 0.8360034504867061,
+     "auprc": 0.5576589854530198,
+     "brier": 0.11437316230942461,
+     "accuracy": 0.7980839598163795,
+     "precision": 0.4750889679715303,
+     "recall": 0.6583303980274745,
+     "specificity": 0.8306266404199475,
+     "f1": 0.5518972390373542
+    },
+    "threshold": 0.2542110507061387,
+    "ci95": {
+     "auroc": [
+      0.8236162184592444,
+      0.8482100403606989
+     ],
+     "auprc": [
+      0.5289825322891724,
+      0.5863431921069453
+     ],
+     "brier": [
+      0.10790115686201164,
+      0.12107507393627795
+     ],
+     "accuracy": [
+      0.7872755369004775,
+      0.8087311529167086
+     ],
+     "precision": [
+      0.44847604310766936,
+      0.5009701336572489
+     ],
+     "recall": [
+      0.6283735160554875,
+      0.6882987679080182
+     ],
+     "specificity": [
+      0.8178867058874553,
+      0.8428559854126535
+     ],
+     "f1": [
+      0.5288815200863767,
+      0.5733411596798296
+     ]
+    }
+   },
+   "M3_tabular_GBM_prior": {
+    "point": {
+     "auroc": 0.8336883435537448,
+     "auprc": 0.5639880914665619,
+     "brier": 0.11505657298413038,
+     "accuracy": 0.8090612733683721,
+     "precision": 0.4954046842573377,
+     "recall": 0.5885875308207115,
+     "specificity": 0.8604002624671916,
+     "f1": 0.5379909851899548
+    },
+    "threshold": 0.30980718722217376,
+    "ci95": {
+     "auroc": [
+      0.8206563593972865,
+      0.8463450379790121
+     ],
+     "auprc": [
+      0.5335361488719929,
+      0.5946000000201451
+     ],
+     "brier": [
+      0.10855929559272583,
+      0.12190084565322705
+     ],
+     "accuracy": [
+      0.7980183207785618,
+      0.8197392525724855
+     ],
+     "precision": [
+      0.46710272407348424,
+      0.5232163493821157
+     ],
+     "recall": [
+      0.5556739184501199,
+      0.6228433155907283
+     ],
+     "specificity": [
+      0.8482232223367557,
+      0.871862219330422
+     ],
+     "f1": [
+      0.5120442529172918,
+      0.562045180535867
+     ]
+    }
+   },
+   "M4_graph_LR": {
+    "point": {
+     "auroc": 0.838845959077676,
+     "auprc": 0.5614809166229309,
+     "brier": 0.11360047391437039,
+     "accuracy": 0.8044042312554055,
+     "precision": 0.48655126498002665,
+     "recall": 0.6435364564987671,
+     "specificity": 0.8418635170603674,
+     "f1": 0.5541401273885351
+    },
+    "threshold": 0.265782651484303,
+    "ci95": {
+     "auroc": [
+      0.826806732019747,
+      0.8508607669895364
+     ],
+     "auprc": [
+      0.5336752602371349,
+      0.5896465311814015
+     ],
+     "brier": [
+      0.10717461697497892,
+      0.12036888836027045
+     ],
+     "accuracy": [
+      0.7936828372184273,
+      0.8147664586932103
+     ],
+     "precision": [
+      0.4597630658308227,
+      0.5129067894007137
+     ],
+     "recall": [
+      0.6135099511381241,
+      0.6726748365236942
+     ],
+     "specificity": [
+      0.8296343848969148,
+      0.8533892256848342
+     ],
+     "f1": [
+      0.5308471125257648,
+      0.575989055843817
+     ]
+    }
+   },
+   "M5_graph_GBM": {
+    "point": {
+     "auroc": 0.8356608199765361,
+     "auprc": 0.5681909073250381,
+     "brier": 0.11434723190986852,
+     "accuracy": 0.8207038786507884,
+     "precision": 0.5252277505255781,
+     "recall": 0.5280028178936245,
+     "specificity": 0.8888615485564304,
+     "f1": 0.5266116283154753
+    },
+    "threshold": 0.35864750968203146,
+    "ci95": {
+     "auroc": [
+      0.8225074004198026,
+      0.8485373302393329
+     ],
+     "auprc": [
+      0.5384768218615472,
+      0.5980195667223008
+     ],
+     "brier": [
+      0.10781105182104225,
+      0.12121122619371397
+     ],
+     "accuracy": [
+      0.8098138660870287,
+      0.8312067192838821
+     ],
+     "precision": [
+      0.49451272921287037,
+      0.5550022213247173
+     ],
+     "recall": [
+      0.49508058750486034,
+      0.5611357929663817
+     ],
+     "specificity": [
+      0.878298658517309,
+      0.8987171141598715
+     ],
+     "f1": [
+      0.4999976804601967,
+      0.5517241379310344
+     ]
+    }
+   }
+  },
+  "pairwise": [
+   {
+    "comparison": "M4_graph_LR minus M1_tabular_LR",
+    "delta_auroc": 0.03704902030122248,
+    "ci95_low": 0.032320367735388614,
+    "ci95_high": 0.041898029875192914,
+    "p_bootstrap": 0.0002,
+    "p_holm": 0.0006000000000000001
+   },
+   {
+    "comparison": "M4_graph_LR minus M2_tabular_LR_prior",
+    "delta_auroc": 0.0028425085909699055,
+    "ci95_low": 0.001100827004427188,
+    "ci95_high": 0.00456824115781394,
+    "p_bootstrap": 0.0016,
+    "p_holm": 0.0032
+   },
+   {
+    "comparison": "M5_graph_GBM minus M3_tabular_GBM_prior",
+    "delta_auroc": 0.0019724764227913028,
+    "ci95_low": -0.0024632110853389706,
+    "ci95_high": 0.006427152060823145,
+    "p_bootstrap": 0.4044,
+    "p_holm": 0.4044
+   }
+  ]
+ },
+ "proxy_task_temporal_split": {
+  "info": {
+   "n_train_instances": 27100,
+   "n_test_instances": 23522,
+   "n_train_patients": 2237,
+   "n_test_patients": 2077,
+   "prevalence_train": 0.20531365313653135,
+   "prevalence_test": 0.1732845846441629,
+   "n_bootstrap": 2000
+  },
+  "models": {
+   "M1_tabular_LR": {
+    "point": {
+     "auroc": 0.79598435924369,
+     "auprc": 0.47494485211544496,
+     "brier": 0.11692693219500176,
+     "accuracy": 0.784116996854009,
+     "precision": 0.4133517813905223,
+     "recall": 0.5863591756624141,
+     "specificity": 0.8255682402550653,
+     "f1": 0.48488537228646783
+    },
+    "threshold": 0.2608168502289138,
+    "ci95": {
+     "auroc": [
+      0.7833153709453027,
+      0.808014903347212
+     ],
+     "auprc": [
+      0.44909258111414196,
+      0.5005865237183269
+     ],
+     "brier": [
+      0.1119122749766156,
+      0.12249595672293327
+     ],
+     "accuracy": [
+      0.7749883863639475,
+      0.7929545389009113
+     ],
+     "precision": [
+      0.3921664095878169,
+      0.434477234129097
+     ],
+     "recall": [
+      0.561969923992699,
+      0.6105279935985132
+     ],
+     "specificity": [
+      0.8146751994287034,
+      0.8355232543523405
+     ],
+     "f1": [
+      0.4662205392221398,
+      0.5027273051006813
+     ]
+    }
+   },
+   "M2_tabular_LR_prior": {
+    "point": {
+     "auroc": 0.8248987571531219,
+     "auprc": 0.5342943108379664,
+     "brier": 0.11007175789551368,
+     "accuracy": 0.8087322506589576,
+     "precision": 0.4584560989982322,
+     "recall": 0.5726202158979392,
+     "specificity": 0.8582227707497686,
+     "f1": 0.5092178466237591
+    },
+    "threshold": 0.2943284204750341,
+    "ci95": {
+     "auroc": [
+      0.8139989186945357,
+      0.835872235386206
+     ],
+     "auprc": [
+      0.5088977826332641,
+      0.5584314711660745
+     ],
+     "brier": [
+      0.10507092591019683,
+      0.11543275927298274
+     ],
+     "accuracy": [
+      0.8002521913170028,
+      0.8172940701322136
+     ],
+     "precision": [
+      0.4356042667070482,
+      0.48173080175913396
+     ],
+     "recall": [
+      0.5471297536504688,
+      0.5981869006999048
+     ],
+     "specificity": [
+      0.8493493708786127,
+      0.8666087245847829
+     ],
+     "f1": [
+      0.49005853562425344,
+      0.5275656951058579
+     ]
+    }
+   },
+   "M3_tabular_GBM_prior": {
+    "point": {
+     "auroc": 0.8243959871966726,
+     "auprc": 0.5340365974105326,
+     "brier": 0.11055271907403193,
+     "accuracy": 0.8148541790664059,
+     "precision": 0.4711836397438546,
+     "recall": 0.5596172718351324,
+     "specificity": 0.8683533888717474,
+     "f1": 0.5116070427273747
+    },
+    "threshold": 0.32114454656696734,
+    "ci95": {
+     "auroc": [
+      0.8134220966552614,
+      0.8351097971964264
+     ],
+     "auprc": [
+      0.5091909661859266,
+      0.5597592727765026
+     ],
+     "brier": [
+      0.10568831919883155,
+      0.11599685075316725
+     ],
+     "accuracy": [
+      0.8064538257221094,
+      0.8229764500798791
+     ],
+     "precision": [
+      0.446791700020012,
+      0.4950053660432654
+     ],
+     "recall": [
+      0.5347446983228384,
+      0.5840823154679442
+     ],
+     "specificity": [
+      0.8597231430520088,
+      0.8764545402399536
+     ],
+     "f1": [
+      0.49213198043499345,
+      0.5305076772046847
+     ]
+    }
+   },
+   "M4_graph_LR": {
+    "point": {
+     "auroc": 0.8269702064659165,
+     "auprc": 0.5409010105305411,
+     "brier": 0.10926149245863137,
+     "accuracy": 0.8097100586684806,
+     "precision": 0.4608916699256942,
+     "recall": 0.5782630029440629,
+     "specificity": 0.8582227707497686,
+     "f1": 0.5129488574537541
+    },
+    "threshold": 0.29158660146201215,
+    "ci95": {
+     "auroc": [
+      0.8163409431989039,
+      0.837810813252221
+     ],
+     "auprc": [
+      0.5157187538271983,
+      0.565239851613924
+     ],
+     "brier": [
+      0.10426553957211246,
+      0.1144970911749764
+     ],
+     "accuracy": [
+      0.8014062590645273,
+      0.8179855292328059
+     ],
+     "precision": [
+      0.4387663568262808,
+      0.48390842901875014
+     ],
+     "recall": [
+      0.5528676792771882,
+      0.6045267994580968
+     ],
+     "specificity": [
+      0.8490745039002128,
+      0.8664405731644065
+     ],
+     "f1": [
+      0.4938000212459109,
+      0.5308972003541205
+     ]
+    }
+   },
+   "M5_graph_GBM": {
+    "point": {
+     "auroc": 0.827144249741389,
+     "auprc": 0.5389487499903767,
+     "brier": 0.10986379550134039,
+     "accuracy": 0.8191055182382451,
+     "precision": 0.4808227983715449,
+     "recall": 0.55053974484789,
+     "specificity": 0.8753985395454078,
+     "f1": 0.5133249456708223
+    },
+    "threshold": 0.3341016442404014,
+    "ci95": {
+     "auroc": [
+      0.816424215952834,
+      0.8376983870482783
+     ],
+     "auprc": [
+      0.5137140568897777,
+      0.5641727706073624
+     ],
+     "brier": [
+      0.10490258210089906,
+      0.11528591881922755
+     ],
+     "accuracy": [
+      0.8107093731963297,
+      0.8269804971095663
+     ],
+     "precision": [
+      0.45663835263605984,
+      0.5045248417752537
+     ],
+     "recall": [
+      0.5256427617033352,
+      0.5743794886865043
+     ],
+     "specificity": [
+      0.8670436699037074,
+      0.8833493808164918
+     ],
+     "f1": [
+      0.49446330380919323,
+      0.5322253650099947
+     ]
+    }
+   }
+  },
+  "pairwise": [
+   {
+    "comparison": "M4_graph_LR minus M1_tabular_LR",
+    "delta_auroc": 0.030985847222226415,
+    "ci95_low": 0.0270740552286829,
+    "ci95_high": 0.035014634904164954,
+    "p_bootstrap": 0.0005,
+    "p_holm": 0.0015
+   },
+   {
+    "comparison": "M4_graph_LR minus M2_tabular_LR_prior",
+    "delta_auroc": 0.002071449312794571,
+    "ci95_low": 0.0010342312473751807,
+    "ci95_high": 0.003146716468026911,
+    "p_bootstrap": 0.0005,
+    "p_holm": 0.0015
+   },
+   {
+    "comparison": "M5_graph_GBM minus M3_tabular_GBM_prior",
+    "delta_auroc": 0.0027482625447163844,
+    "ci95_low": 0.0008051244376646755,
+    "ci95_high": 0.00465551932370869,
+    "p_bootstrap": 0.008,
+    "p_holm": 0.008
+   }
+  ]
+ },
+ "proxy_task_cv5": {
+  "M1_tabular_LR": {
+   "auroc_mean": 0.8109121015208638,
+   "auroc_sd": 0.007681358618326496,
+   "folds": [
+    0.7998118740133621,
+    0.8116781131874568,
+    0.8188435071883482,
+    0.8072959703038861,
+    0.816931042911266
+   ]
+  },
+  "M2_tabular_LR_prior": {
+   "auroc_mean": 0.843517182965266,
+   "auroc_sd": 0.006964995179913836,
+   "folds": [
+    0.8352903486305739,
+    0.8430181794769888,
+    0.8495778519994076,
+    0.8382987539916874,
+    0.8514007807276727
+   ]
+  },
+  "M3_tabular_GBM_prior": {
+   "auroc_mean": 0.8453901906715522,
+   "auroc_sd": 0.009245135152071017,
+   "folds": [
+    0.8343632373432953,
+    0.8436728721790734,
+    0.8539314997595285,
+    0.839258786620011,
+    0.8557245574558534
+   ]
+  },
+  "M4_graph_LR": {
+   "auroc_mean": 0.8456101602640993,
+   "auroc_sd": 0.006389115527293545,
+   "folds": [
+    0.8377351829901766,
+    0.8450510048051862,
+    0.8507838369919937,
+    0.8413721240671856,
+    0.853108652465954
+   ]
+  },
+  "M5_graph_GBM": {
+   "auroc_mean": 0.8486828955509326,
+   "auroc_sd": 0.009393318511379103,
+   "folds": [
+    0.8390542712416825,
+    0.8456989187402265,
+    0.8583717172322322,
+    0.841393336868585,
+    0.8588962336719362
+   ]
+  }
+ },
+ "sensitivity_analyses": [
+  {
+   "analysis": "main",
+   "instances": 50622,
+   "index_cultures": 5506,
+   "patients": 4314,
+   "resistant_fraction": 0.190431037888665,
+   "M1_tabular_LR_auroc": 0.8017969387764535,
+   "M2_tabular_LR_prior_auroc": 0.8360034504867061,
+   "M4_graph_LR_auroc": 0.838845959077676,
+   "delta_M4_minus_M2": 0.0028425085909699055,
+   "delta_ci95_low": 0.001100827004427188,
+   "delta_ci95_high": 0.00456824115781394
+  },
+  {
+   "analysis": "S1_orders_as_exposure",
+   "instances": 50622,
+   "index_cultures": 5506,
+   "patients": 4314,
+   "resistant_fraction": 0.190431037888665,
+   "M1_tabular_LR_auroc": 0.801450249108083,
+   "M1_tabular_LR_auroc_ci95_low": 0.7878235229498858,
+   "M1_tabular_LR_auroc_ci95_high": 0.8137695469441715,
+   "M2_tabular_LR_prior_auroc": 0.8358319835548912,
+   "M2_tabular_LR_prior_auroc_ci95_low": 0.8235501127020176,
+   "M2_tabular_LR_prior_auroc_ci95_high": 0.8471562891947542,
+   "M4_graph_LR_auroc": 0.8377820262670583,
+   "M4_graph_LR_auroc_ci95_low": 0.8257550477550648,
+   "M4_graph_LR_auroc_ci95_high": 0.8489769482767531,
+   "delta_M4_minus_M2": 0.0019500427121671438,
+   "delta_ci95_low": 0.000217612565736558,
+   "delta_ci95_high": 0.0037700336105259877,
+   "cons_isolates_kept": 2758,
+   "cons_isolates_removed": 18932,
+   "clinical_isolates_removed_by_first_isolate_rule": 107441,
+   "history_results_collected_before_tstar_but_stored_after": 8140,
+   "index_cultures_with_any_prior_exposure": 3912,
+   "index_cultures_with_any_visible_prior_result": 744
+  },
+  {
+   "analysis": "S2_intermediate_nonsusceptible",
+   "instances": 52136,
+   "index_cultures": 5506,
+   "patients": 4314,
+   "resistant_fraction": 0.21394046340340647,
+   "M1_tabular_LR_auroc": 0.7843537942646773,
+   "M1_tabular_LR_auroc_ci95_low": 0.7702567213126129,
+   "M1_tabular_LR_auroc_ci95_high": 0.7960206598708898,
+   "M2_tabular_LR_prior_auroc": 0.8258312668368156,
+   "M2_tabular_LR_prior_auroc_ci95_low": 0.8143832706382981,
+   "M2_tabular_LR_prior_auroc_ci95_high": 0.8366113455086429,
+   "M4_graph_LR_auroc": 0.8281365573898479,
+   "M4_graph_LR_auroc_ci95_low": 0.8170354944748696,
+   "M4_graph_LR_auroc_ci95_high": 0.8386318325528551,
+   "delta_M4_minus_M2": 0.002305290553032302,
+   "delta_ci95_low": 0.0005647655035498217,
+   "delta_ci95_high": 0.0040320010781880935,
+   "cons_isolates_kept": 2758,
+   "cons_isolates_removed": 18932,
+   "clinical_isolates_removed_by_first_isolate_rule": 107441,
+   "history_results_collected_before_tstar_but_stored_after": 8140,
+   "index_cultures_with_any_prior_exposure": 3976,
+   "index_cultures_with_any_visible_prior_result": 744
+  },
+  {
+   "analysis": "S3_all_isolates",
+   "instances": 75269,
+   "index_cultures": 8122,
+   "patients": 4761,
+   "resistant_fraction": 0.2100599184259124,
+   "M1_tabular_LR_auroc": 0.8138771918109912,
+   "M1_tabular_LR_auroc_ci95_low": 0.8005969733979693,
+   "M1_tabular_LR_auroc_ci95_high": 0.8258352251396828,
+   "M2_tabular_LR_prior_auroc": 0.8427170724621382,
+   "M2_tabular_LR_prior_auroc_ci95_low": 0.8313162015712908,
+   "M2_tabular_LR_prior_auroc_ci95_high": 0.852729617184005,
+   "M4_graph_LR_auroc": 0.8670321285987405,
+   "M4_graph_LR_auroc_ci95_low": 0.8569860779131501,
+   "M4_graph_LR_auroc_ci95_high": 0.8766418519734708,
+   "delta_M4_minus_M2": 0.02431505613660223,
+   "delta_ci95_low": 0.01819902734247837,
+   "delta_ci95_high": 0.030351231632637567,
+   "cons_isolates_kept": 2758,
+   "cons_isolates_removed": 18932,
+   "clinical_isolates_removed_by_first_isolate_rule": 0,
+   "history_results_collected_before_tstar_but_stored_after": 26671,
+   "index_cultures_with_any_prior_exposure": 6426,
+   "index_cultures_with_any_visible_prior_result": 2278
+  },
+  {
+   "analysis": "S4_first_isolate_365d",
+   "instances": 46948,
+   "index_cultures": 5165,
+   "patients": 4189,
+   "resistant_fraction": 0.1782823549458976,
+   "M1_tabular_LR_auroc": 0.8086405570967943,
+   "M1_tabular_LR_auroc_ci95_low": 0.7900322381449791,
+   "M1_tabular_LR_auroc_ci95_high": 0.8239660662050937,
+   "M2_tabular_LR_prior_auroc": 0.8366573560726577,
+   "M2_tabular_LR_prior_auroc_ci95_low": 0.81968225757089,
+   "M2_tabular_LR_prior_auroc_ci95_high": 0.8509775393491907,
+   "M4_graph_LR_auroc": 0.8399385294084715,
+   "M4_graph_LR_auroc_ci95_low": 0.8237054986935421,
+   "M4_graph_LR_auroc_ci95_high": 0.8541514072200154,
+   "delta_M4_minus_M2": 0.0032811733358137918,
+   "delta_ci95_low": 0.001279445877839397,
+   "delta_ci95_high": 0.005146090329186028,
+   "cons_isolates_kept": 2758,
+   "cons_isolates_removed": 18932,
+   "clinical_isolates_removed_by_first_isolate_rule": 67366,
+   "history_results_collected_before_tstar_but_stored_after": 7180,
+   "index_cultures_with_any_prior_exposure": 3697,
+   "index_cultures_with_any_visible_prior_result": 709
+  },
+  {
+   "analysis": "S5_commensal_plus_clinical",
+   "instances": 50600,
+   "index_cultures": 5504,
+   "patients": 4313,
+   "resistant_fraction": 0.19043478260869565,
+   "M1_tabular_LR_auroc": 0.807860787984968,
+   "M1_tabular_LR_auroc_ci95_low": 0.7945755315682004,
+   "M1_tabular_LR_auroc_ci95_high": 0.8217184820667269,
+   "M2_tabular_LR_prior_auroc": 0.8422362094078388,
+   "M2_tabular_LR_prior_auroc_ci95_low": 0.8301939920628948,
+   "M2_tabular_LR_prior_auroc_ci95_high": 0.8534220923217959,
+   "M4_graph_LR_auroc": 0.8458981095890167,
+   "M4_graph_LR_auroc_ci95_low": 0.8343084824288794,
+   "M4_graph_LR_auroc_ci95_high": 0.8571256410754262,
+   "delta_M4_minus_M2": 0.003661900181177846,
+   "delta_ci95_low": 0.002077626530466148,
+   "delta_ci95_high": 0.0052555909202343706,
+   "cons_isolates_kept": 1210,
+   "cons_isolates_removed": 20480,
+   "clinical_isolates_removed_by_first_isolate_rule": 106217,
+   "history_results_collected_before_tstar_but_stored_after": 8115,
+   "index_cultures_with_any_prior_exposure": 3975,
+   "index_cultures_with_any_visible_prior_result": 741
+  },
+  {
+   "analysis": "S6_all_cons_kept",
+   "instances": 52542,
+   "index_cultures": 5744,
+   "patients": 4443,
+   "resistant_fraction": 0.19456815499980967,
+   "M1_tabular_LR_auroc": 0.8100612770847582,
+   "M1_tabular_LR_auroc_ci95_low": 0.7968979423659301,
+   "M1_tabular_LR_auroc_ci95_high": 0.8233730498551924,
+   "M2_tabular_LR_prior_auroc": 0.8412311479456857,
+   "M2_tabular_LR_prior_auroc_ci95_low": 0.8287264920096379,
+   "M2_tabular_LR_prior_auroc_ci95_high": 0.8536160223162753,
+   "M4_graph_LR_auroc": 0.8446120929312416,
+   "M4_graph_LR_auroc_ci95_low": 0.8325357474208518,
+   "M4_graph_LR_auroc_ci95_high": 0.8563723712736276,
+   "delta_M4_minus_M2": 0.003380944985555967,
+   "delta_ci95_low": 0.002028265745696589,
+   "delta_ci95_high": 0.004718973135257334,
+   "cons_isolates_kept": 21690,
+   "cons_isolates_removed": 0,
+   "clinical_isolates_removed_by_first_isolate_rule": 114282,
+   "history_results_collected_before_tstar_but_stored_after": 9370,
+   "index_cultures_with_any_prior_exposure": 4151,
+   "index_cultures_with_any_visible_prior_result": 814
+  },
+  {
+   "analysis": "S7_all_cons_removed",
+   "instances": 50346,
+   "index_cultures": 5466,
+   "patients": 4296,
+   "resistant_fraction": 0.18964763834266873,
+   "M1_tabular_LR_auroc": 0.8081025369279027,
+   "M1_tabular_LR_auroc_ci95_low": 0.7927622402170572,
+   "M1_tabular_LR_auroc_ci95_high": 0.8216660136049356,
+   "M2_tabular_LR_prior_auroc": 0.839960610601203,
+   "M2_tabular_LR_prior_auroc_ci95_low": 0.8261765873692086,
+   "M2_tabular_LR_prior_auroc_ci95_high": 0.851284415999383,
+   "M4_graph_LR_auroc": 0.8417780977415662,
+   "M4_graph_LR_auroc_ci95_low": 0.8284428744397491,
+   "M4_graph_LR_auroc_ci95_high": 0.8535151514462236,
+   "delta_M4_minus_M2": 0.0018174871403632276,
+   "delta_ci95_low": 0.00021184792212057828,
+   "delta_ci95_high": 0.0035927024062767762,
+   "cons_isolates_kept": 0,
+   "cons_isolates_removed": 21690,
+   "clinical_isolates_removed_by_first_isolate_rule": 105609,
+   "history_results_collected_before_tstar_but_stored_after": 7764,
+   "index_cultures_with_any_prior_exposure": 3954,
+   "index_cultures_with_any_visible_prior_result": 733
+  },
+  {
+   "analysis": "S8_icu_only_window",
+   "instances": 50622,
+   "index_cultures": 5506,
+   "patients": 4314,
+   "resistant_fraction": 0.190431037888665,
+   "M1_tabular_LR_auroc": 0.7938409598126581,
+   "M1_tabular_LR_auroc_ci95_low": 0.7794690153978274,
+   "M1_tabular_LR_auroc_ci95_high": 0.8073472365185125,
+   "M2_tabular_LR_prior_auroc": 0.8284346949916749,
+   "M2_tabular_LR_prior_auroc_ci95_low": 0.8159295485369205,
+   "M2_tabular_LR_prior_auroc_ci95_high": 0.8401763221535907,
+   "M4_graph_LR_auroc": 0.8304068102793949,
+   "M4_graph_LR_auroc_ci95_low": 0.8181034143719202,
+   "M4_graph_LR_auroc_ci95_high": 0.8423417591073779,
+   "delta_M4_minus_M2": 0.001972115287720011,
+   "delta_ci95_low": 0.0005945533909069572,
+   "delta_ci95_high": 0.003488201067196542,
+   "cons_isolates_kept": 2758,
+   "cons_isolates_removed": 18932,
+   "clinical_isolates_removed_by_first_isolate_rule": 107441,
+   "history_results_collected_before_tstar_but_stored_after": 4985,
+   "index_cultures_with_any_prior_exposure": 3462,
+   "index_cultures_with_any_visible_prior_result": 452
+  },
+  {
+   "analysis": "S9_fixed_72h_report",
+   "instances": 50622,
+   "index_cultures": 5506,
+   "patients": 4314,
+   "resistant_fraction": 0.190431037888665,
+   "M1_tabular_LR_auroc": 0.8017969387764535,
+   "M1_tabular_LR_auroc_ci95_low": 0.78791840864089,
+   "M1_tabular_LR_auroc_ci95_high": 0.8141197128167248,
+   "M2_tabular_LR_prior_auroc": 0.8360034504867061,
+   "M2_tabular_LR_prior_auroc_ci95_low": 0.8235028886932969,
+   "M2_tabular_LR_prior_auroc_ci95_high": 0.847210252175398,
+   "M4_graph_LR_auroc": 0.8379317962037943,
+   "M4_graph_LR_auroc_ci95_low": 0.8254889548758834,
+   "M4_graph_LR_auroc_ci95_high": 0.8487582125661605,
+   "delta_M4_minus_M2": 0.0019283457170882201,
+   "delta_ci95_low": 0.0003185414172317186,
+   "delta_ci95_high": 0.0035627052258216016,
+   "cons_isolates_kept": 2758,
+   "cons_isolates_removed": 18932,
+   "clinical_isolates_removed_by_first_isolate_rule": 107441,
+   "history_results_collected_before_tstar_but_stored_after": 7341,
+   "index_cultures_with_any_prior_exposure": 3976,
+   "index_cultures_with_any_visible_prior_result": 783
+  },
+  {
+   "analysis": "S10_history_365d",
+   "instances": 50622,
+   "index_cultures": 5506,
+   "patients": 4314,
+   "resistant_fraction": 0.190431037888665,
+   "M1_tabular_LR_auroc": 0.8065585769174943,
+   "M1_tabular_LR_auroc_ci95_low": 0.7934280783011929,
+   "M1_tabular_LR_auroc_ci95_high": 0.8196193009147879,
+   "M2_tabular_LR_prior_auroc": 0.8396964755066061,
+   "M2_tabular_LR_prior_auroc_ci95_low": 0.8278645573432916,
+   "M2_tabular_LR_prior_auroc_ci95_high": 0.8510964838588226,
+   "M4_graph_LR_auroc": 0.8490656482310969,
+   "M4_graph_LR_auroc_ci95_low": 0.8377361131455353,
+   "M4_graph_LR_auroc_ci95_high": 0.8605962959444291,
+   "delta_M4_minus_M2": 0.009369172724490782,
+   "delta_ci95_low": 0.006812112146709992,
+   "delta_ci95_high": 0.012044226436436203,
+   "cons_isolates_kept": 2758,
+   "cons_isolates_removed": 18932,
+   "clinical_isolates_removed_by_first_isolate_rule": 107441,
+   "history_results_collected_before_tstar_but_stored_after": 8261,
+   "index_cultures_with_any_prior_exposure": 4273,
+   "index_cultures_with_any_visible_prior_result": 1557
+  }
+ ],
+ "organism_drug_resistance_top": [
+  {
+   "species": "STAPHYLOCOCCUS AUREUS",
+   "drug": "oxacillin",
+   "n": 1393,
+   "n_resistant": 461,
+   "pct_resistant": 33.1
+  },
+  {
+   "species": "STAPHYLOCOCCUS AUREUS",
+   "drug": "trimethoprim-sulfamethoxazole",
+   "n": 1392,
+   "n_resistant": 31,
+   "pct_resistant": 2.2
+  },
+  {
+   "species": "STAPHYLOCOCCUS AUREUS",
+   "drug": "gentamicin",
+   "n": 1389,
+   "n_resistant": 6,
+   "pct_resistant": 0.4
+  },
+  {
+   "species": "STAPHYLOCOCCUS AUREUS",
+   "drug": "levofloxacin",
+   "n": 1372,
+   "n_resistant": 417,
+   "pct_resistant": 30.4
+  },
+  {
+   "species": "STAPHYLOCOCCUS AUREUS",
+   "drug": "erythromycin",
+   "n": 1349,
+   "n_resistant": 724,
+   "pct_resistant": 53.7
+  },
+  {
+   "species": "STAPHYLOCOCCUS AUREUS",
+   "drug": "clindamycin",
+   "n": 1345,
+   "n_resistant": 516,
+   "pct_resistant": 38.4
+  },
+  {
+   "species": "STAPHYLOCOCCUS AUREUS",
+   "drug": "tetracycline",
+   "n": 1309,
+   "n_resistant": 77,
+   "pct_resistant": 5.9
+  },
+  {
+   "species": "ESCHERICHIA COLI",
+   "drug": "gentamicin",
+   "n": 953,
+   "n_resistant": 120,
+   "pct_resistant": 12.6
+  },
+  {
+   "species": "ESCHERICHIA COLI",
+   "drug": "trimethoprim-sulfamethoxazole",
+   "n": 953,
+   "n_resistant": 290,
+   "pct_resistant": 30.4
+  },
+  {
+   "species": "ESCHERICHIA COLI",
+   "drug": "cefazolin",
+   "n": 952,
+   "n_resistant": 330,
+   "pct_resistant": 34.7
+  },
+  {
+   "species": "ESCHERICHIA COLI",
+   "drug": "meropenem",
+   "n": 951,
+   "n_resistant": 4,
+   "pct_resistant": 0.4
+  },
+  {
+   "species": "ESCHERICHIA COLI",
+   "drug": "ceftriaxone",
+   "n": 951,
+   "n_resistant": 235,
+   "pct_resistant": 24.7
+  },
+  {
+   "species": "ESCHERICHIA COLI",
+   "drug": "ciprofloxacin",
+   "n": 944,
+   "n_resistant": 344,
+   "pct_resistant": 36.4
+  },
+  {
+   "species": "ESCHERICHIA COLI",
+   "drug": "ampicillin",
+   "n": 936,
+   "n_resistant": 537,
+   "pct_resistant": 57.4
+  },
+  {
+   "species": "ESCHERICHIA COLI",
+   "drug": "cefepime",
+   "n": 927,
+   "n_resistant": 182,
+   "pct_resistant": 19.6
+  },
+  {
+   "species": "ESCHERICHIA COLI",
+   "drug": "ceftazidime",
+   "n": 907,
+   "n_resistant": 119,
+   "pct_resistant": 13.1
+  },
+  {
+   "species": "ESCHERICHIA COLI",
+   "drug": "tobramycin",
+   "n": 889,
+   "n_resistant": 70,
+   "pct_resistant": 7.9
+  },
+  {
+   "species": "ESCHERICHIA COLI",
+   "drug": "piperacillin-tazobactam",
+   "n": 882,
+   "n_resistant": 17,
+   "pct_resistant": 1.9
+  },
+  {
+   "species": "ESCHERICHIA COLI",
+   "drug": "ampicillin-sulbactam",
+   "n": 786,
+   "n_resistant": 306,
+   "pct_resistant": 38.9
+  },
+  {
+   "species": "PSEUDOMONAS AERUGINOSA",
+   "drug": "tobramycin",
+   "n": 693,
+   "n_resistant": 42,
+   "pct_resistant": 6.1
+  },
+  {
+   "species": "PSEUDOMONAS AERUGINOSA",
+   "drug": "ciprofloxacin",
+   "n": 663,
+   "n_resistant": 149,
+   "pct_resistant": 22.5
+  },
+  {
+   "species": "PSEUDOMONAS AERUGINOSA",
+   "drug": "gentamicin",
+   "n": 658,
+   "n_resistant": 55,
+   "pct_resistant": 8.4
+  },
+  {
+   "species": "PSEUDOMONAS AERUGINOSA",
+   "drug": "ceftazidime",
+   "n": 645,
+   "n_resistant": 101,
+   "pct_resistant": 15.7
+  },
+  {
+   "species": "PSEUDOMONAS AERUGINOSA",
+   "drug": "piperacillin-tazobactam",
+   "n": 645,
+   "n_resistant": 94,
+   "pct_resistant": 14.6
+  },
+  {
+   "species": "PSEUDOMONAS AERUGINOSA",
+   "drug": "cefepime",
+   "n": 637,
+   "n_resistant": 67,
+   "pct_resistant": 10.5
+  },
+  {
+   "species": "PSEUDOMONAS AERUGINOSA",
+   "drug": "meropenem",
+   "n": 634,
+   "n_resistant": 131,
+   "pct_resistant": 20.7
+  },
+  {
+   "species": "KLEBSIELLA PNEUMONIAE",
+   "drug": "meropenem",
+   "n": 559,
+   "n_resistant": 7,
+   "pct_resistant": 1.3
+  },
+  {
+   "species": "KLEBSIELLA PNEUMONIAE",
+   "drug": "trimethoprim-sulfamethoxazole",
+   "n": 559,
+   "n_resistant": 105,
+   "pct_resistant": 18.8
+  },
+  {
+   "species": "KLEBSIELLA PNEUMONIAE",
+   "drug": "ceftriaxone",
+   "n": 558,
+   "n_resistant": 114,
+   "pct_resistant": 20.4
+  },
+  {
+   "species": "KLEBSIELLA PNEUMONIAE",
+   "drug": "cefazolin",
+   "n": 558,
+   "n_resistant": 136,
+   "pct_resistant": 24.4
+  },
+  {
+   "species": "KLEBSIELLA PNEUMONIAE",
+   "drug": "gentamicin",
+   "n": 553,
+   "n_resistant": 69,
+   "pct_resistant": 12.5
+  },
+  {
+   "species": "KLEBSIELLA PNEUMONIAE",
+   "drug": "cefepime",
+   "n": 551,
+   "n_resistant": 97,
+   "pct_resistant": 17.6
+  },
+  {
+   "species": "ESCHERICHIA COLI",
+   "drug": "nitrofurantoin",
+   "n": 546,
+   "n_resistant": 5,
+   "pct_resistant": 0.9
+  },
+  {
+   "species": "KLEBSIELLA PNEUMONIAE",
+   "drug": "ciprofloxacin",
+   "n": 538,
+   "n_resistant": 80,
+   "pct_resistant": 14.9
+  },
+  {
+   "species": "KLEBSIELLA PNEUMONIAE",
+   "drug": "tobramycin",
+   "n": 538,
+   "n_resistant": 67,
+   "pct_resistant": 12.5
+  },
+  {
+   "species": "KLEBSIELLA PNEUMONIAE",
+   "drug": "ceftazidime",
+   "n": 533,
+   "n_resistant": 83,
+   "pct_resistant": 15.6
+  },
+  {
+   "species": "KLEBSIELLA PNEUMONIAE",
+   "drug": "ampicillin-sulbactam",
+   "n": 518,
+   "n_resistant": 134,
+   "pct_resistant": 25.9
+  },
+  {
+   "species": "KLEBSIELLA PNEUMONIAE",
+   "drug": "piperacillin-tazobactam",
+   "n": 499,
+   "n_resistant": 19,
+   "pct_resistant": 3.8
+  },
+  {
+   "species": "ENTEROCOCCUS SP.",
+   "drug": "vancomycin",
+   "n": 497,
+   "n_resistant": 169,
+   "pct_resistant": 34.0
+  },
+  {
+   "species": "ENTEROCOCCUS SP.",
+   "drug": "ampicillin",
+   "n": 468,
+   "n_resistant": 152,
+   "pct_resistant": 32.5
+  },
+  {
+   "species": "STAPHYLOCOCCUS AUREUS",
+   "drug": "vancomycin",
+   "n": 468,
+   "n_resistant": 0,
+   "pct_resistant": 0.0
+  },
+  {
+   "species": "STAPHYLOCOCCUS AUREUS",
+   "drug": "rifampin",
+   "n": 450,
+   "n_resistant": 11,
+   "pct_resistant": 2.4
+  },
+  {
+   "species": "ENTEROCOCCUS SP.",
+   "drug": "tetracycline",
+   "n": 311,
+   "n_resistant": 237,
+   "pct_resistant": 76.2
+  },
+  {
+   "species": "ENTEROCOCCUS SP.",
+   "drug": "nitrofurantoin",
+   "n": 277,
+   "n_resistant": 36,
+   "pct_resistant": 13.0
+  },
+  {
+   "species": "STENOTROPHOMONAS MALTOPHILIA",
+   "drug": "trimethoprim-sulfamethoxazole",
+   "n": 251,
+   "n_resistant": 6,
+   "pct_resistant": 2.4
+  },
+  {
+   "species": "ENTEROBACTER CLOACAE COMPLEX",
+   "drug": "gentamicin",
+   "n": 234,
+   "n_resistant": 8,
+   "pct_resistant": 3.4
+  },
+  {
+   "species": "ENTEROBACTER CLOACAE COMPLEX",
+   "drug": "trimethoprim-sulfamethoxazole",
+   "n": 234,
+   "n_resistant": 25,
+   "pct_resistant": 10.7
+  },
+  {
+   "species": "ENTEROBACTER CLOACAE COMPLEX",
+   "drug": "meropenem",
+   "n": 233,
+   "n_resistant": 4,
+   "pct_resistant": 1.7
+  },
+  {
+   "species": "ENTEROBACTER CLOACAE COMPLEX",
+   "drug": "ceftriaxone",
+   "n": 232,
+   "n_resistant": 69,
+   "pct_resistant": 29.7
+  },
+  {
+   "species": "ENTEROBACTER CLOACAE COMPLEX",
+   "drug": "ciprofloxacin",
+   "n": 232,
+   "n_resistant": 10,
+   "pct_resistant": 4.3
+  },
+  {
+   "species": "ENTEROBACTER CLOACAE COMPLEX",
+   "drug": "tobramycin",
+   "n": 229,
+   "n_resistant": 4,
+   "pct_resistant": 1.7
+  },
+  {
+   "species": "ENTEROBACTER CLOACAE COMPLEX",
+   "drug": "cefepime",
+   "n": 228,
+   "n_resistant": 31,
+   "pct_resistant": 13.6
+  },
+  {
+   "species": "ENTEROBACTER CLOACAE COMPLEX",
+   "drug": "ceftazidime",
+   "n": 227,
+   "n_resistant": 57,
+   "pct_resistant": 25.1
+  },
+  {
+   "species": "ENTEROBACTER CLOACAE COMPLEX",
+   "drug": "piperacillin-tazobactam",
+   "n": 214,
+   "n_resistant": 33,
+   "pct_resistant": 15.4
+  },
+  {
+   "species": "SERRATIA MARCESCENS",
+   "drug": "meropenem",
+   "n": 193,
+   "n_resistant": 0,
+   "pct_resistant": 0.0
+  },
+  {
+   "species": "SERRATIA MARCESCENS",
+   "drug": "ceftazidime",
+   "n": 193,
+   "n_resistant": 4,
+   "pct_resistant": 2.1
+  },
+  {
+   "species": "SERRATIA MARCESCENS",
+   "drug": "trimethoprim-sulfamethoxazole",
+   "n": 193,
+   "n_resistant": 1,
+   "pct_resistant": 0.5
+  },
+  {
+   "species": "SERRATIA MARCESCENS",
+   "drug": "cefepime",
+   "n": 193,
+   "n_resistant": 2,
+   "pct_resistant": 1.0
+  },
+  {
+   "species": "SERRATIA MARCESCENS",
+   "drug": "gentamicin",
+   "n": 190,
+   "n_resistant": 2,
+   "pct_resistant": 1.1
+  },
+  {
+   "species": "PROTEUS MIRABILIS",
+   "drug": "meropenem",
+   "n": 190,
+   "n_resistant": 1,
+   "pct_resistant": 0.5
+  },
+  {
+   "species": "PROTEUS MIRABILIS",
+   "drug": "ampicillin",
+   "n": 190,
+   "n_resistant": 51,
+   "pct_resistant": 26.8
+  },
+  {
+   "species": "PROTEUS MIRABILIS",
+   "drug": "ceftazidime",
+   "n": 190,
+   "n_resistant": 3,
+   "pct_resistant": 1.6
+  },
+  {
+   "species": "SERRATIA MARCESCENS",
+   "drug": "ciprofloxacin",
+   "n": 189,
+   "n_resistant": 7,
+   "pct_resistant": 3.7
+  },
+  {
+   "species": "PROTEUS MIRABILIS",
+   "drug": "trimethoprim-sulfamethoxazole",
+   "n": 189,
+   "n_resistant": 46,
+   "pct_resistant": 24.3
+  },
+  {
+   "species": "PROTEUS MIRABILIS",
+   "drug": "cefepime",
+   "n": 189,
+   "n_resistant": 3,
+   "pct_resistant": 1.6
+  },
+  {
+   "species": "PROTEUS MIRABILIS",
+   "drug": "ceftriaxone",
+   "n": 189,
+   "n_resistant": 4,
+   "pct_resistant": 2.1
+  },
+  {
+   "species": "ENTEROCOCCUS FAECIUM",
+   "drug": "vancomycin",
+   "n": 189,
+   "n_resistant": 166,
+   "pct_resistant": 87.8
+  },
+  {
+   "species": "ENTEROCOCCUS FAECIUM",
+   "drug": "ampicillin",
+   "n": 189,
+   "n_resistant": 178,
+   "pct_resistant": 94.2
+  },
+  {
+   "species": "PROTEUS MIRABILIS",
+   "drug": "piperacillin-tazobactam",
+   "n": 187,
+   "n_resistant": 1,
+   "pct_resistant": 0.5
+  },
+  {
+   "species": "SERRATIA MARCESCENS",
+   "drug": "ceftriaxone",
+   "n": 187,
+   "n_resistant": 10,
+   "pct_resistant": 5.3
+  },
+  {
+   "species": "PROTEUS MIRABILIS",
+   "drug": "ampicillin-sulbactam",
+   "n": 182,
+   "n_resistant": 29,
+   "pct_resistant": 15.9
+  },
+  {
+   "species": "PROTEUS MIRABILIS",
+   "drug": "ciprofloxacin",
+   "n": 179,
+   "n_resistant": 50,
+   "pct_resistant": 27.9
+  },
+  {
+   "species": "SERRATIA MARCESCENS",
+   "drug": "tobramycin",
+   "n": 176,
+   "n_resistant": 5,
+   "pct_resistant": 2.8
+  },
+  {
+   "species": "PROTEUS MIRABILIS",
+   "drug": "tobramycin",
+   "n": 169,
+   "n_resistant": 1,
+   "pct_resistant": 0.6
+  },
+  {
+   "species": "ENTEROCOCCUS FAECIUM",
+   "drug": "linezolid",
+   "n": 168,
+   "n_resistant": 1,
+   "pct_resistant": 0.6
+  },
+  {
+   "species": "PROTEUS MIRABILIS",
+   "drug": "gentamicin",
+   "n": 168,
+   "n_resistant": 11,
+   "pct_resistant": 6.5
+  },
+  {
+   "species": "ENTEROCOCCUS FAECIUM",
+   "drug": "penicillin",
+   "n": 152,
+   "n_resistant": 143,
+   "pct_resistant": 94.1
+  },
+  {
+   "species": "ENTEROCOCCUS SP.",
+   "drug": "linezolid",
+   "n": 151,
+   "n_resistant": 1,
+   "pct_resistant": 0.7
+  },
+  {
+   "species": "ENTEROCOCCUS SP.",
+   "drug": "penicillin",
+   "n": 151,
+   "n_resistant": 71,
+   "pct_resistant": 47.0
+  },
+  {
+   "species": "STREPTOCOCCUS PNEUMONIAE",
+   "drug": "penicillin",
+   "n": 121,
+   "n_resistant": 4,
+   "pct_resistant": 3.3
+  },
+  {
+   "species": "ENTEROCOCCUS FAECALIS",
+   "drug": "ampicillin",
+   "n": 119,
+   "n_resistant": 1,
+   "pct_resistant": 0.8
+  },
+  {
+   "species": "ENTEROCOCCUS FAECALIS",
+   "drug": "vancomycin",
+   "n": 118,
+   "n_resistant": 14,
+   "pct_resistant": 11.9
+  },
+  {
+   "species": "ENTEROBACTER AEROGENES",
+   "drug": "ciprofloxacin",
+   "n": 117,
+   "n_resistant": 3,
+   "pct_resistant": 2.6
+  },
+  {
+   "species": "ENTEROBACTER AEROGENES",
+   "drug": "gentamicin",
+   "n": 117,
+   "n_resistant": 2,
+   "pct_resistant": 1.7
+  },
+  {
+   "species": "ENTEROBACTER AEROGENES",
+   "drug": "trimethoprim-sulfamethoxazole",
+   "n": 117,
+   "n_resistant": 0,
+   "pct_resistant": 0.0
+  },
+  {
+   "species": "ENTEROBACTER AEROGENES",
+   "drug": "ceftriaxone",
+   "n": 116,
+   "n_resistant": 28,
+   "pct_resistant": 24.1
+  },
+  {
+   "species": "ENTEROBACTER AEROGENES",
+   "drug": "tobramycin",
+   "n": 116,
+   "n_resistant": 1,
+   "pct_resistant": 0.9
+  },
+  {
+   "species": "ENTEROBACTER AEROGENES",
+   "drug": "cefepime",
+   "n": 114,
+   "n_resistant": 9,
+   "pct_resistant": 7.9
+  },
+  {
+   "species": "ENTEROBACTER AEROGENES",
+   "drug": "ceftazidime",
+   "n": 114,
+   "n_resistant": 25,
+   "pct_resistant": 21.9
+  },
+  {
+   "species": "ENTEROCOCCUS FAECIUM",
+   "drug": "daptomycin",
+   "n": 111,
+   "n_resistant": 1,
+   "pct_resistant": 0.9
+  },
+  {
+   "species": "ENTEROBACTER AEROGENES",
+   "drug": "piperacillin-tazobactam",
+   "n": 110,
+   "n_resistant": 17,
+   "pct_resistant": 15.5
+  },
+  {
+   "species": "ENTEROBACTER AEROGENES",
+   "drug": "meropenem",
+   "n": 105,
+   "n_resistant": 1,
+   "pct_resistant": 1.0
+  },
+  {
+   "species": "KLEBSIELLA OXYTOCA",
+   "drug": "trimethoprim-sulfamethoxazole",
+   "n": 102,
+   "n_resistant": 2,
+   "pct_resistant": 2.0
+  },
+  {
+   "species": "KLEBSIELLA OXYTOCA",
+   "drug": "ceftazidime",
+   "n": 102,
+   "n_resistant": 2,
+   "pct_resistant": 2.0
+  },
+  {
+   "species": "KLEBSIELLA OXYTOCA",
+   "drug": "ciprofloxacin",
+   "n": 102,
+   "n_resistant": 2,
+   "pct_resistant": 2.0
+  },
+  {
+   "species": "KLEBSIELLA OXYTOCA",
+   "drug": "meropenem",
+   "n": 102,
+   "n_resistant": 0,
+   "pct_resistant": 0.0
+  },
+  {
+   "species": "KLEBSIELLA OXYTOCA",
+   "drug": "tobramycin",
+   "n": 102,
+   "n_resistant": 2,
+   "pct_resistant": 2.0
+  },
+  {
+   "species": "KLEBSIELLA OXYTOCA",
+   "drug": "cefepime",
+   "n": 101,
+   "n_resistant": 5,
+   "pct_resistant": 5.0
+  },
+  {
+   "species": "KLEBSIELLA OXYTOCA",
+   "drug": "ceftriaxone",
+   "n": 101,
+   "n_resistant": 11,
+   "pct_resistant": 10.9
+  },
+  {
+   "species": "KLEBSIELLA OXYTOCA",
+   "drug": "cefazolin",
+   "n": 101,
+   "n_resistant": 57,
+   "pct_resistant": 56.4
+  },
+  {
+   "species": "KLEBSIELLA OXYTOCA",
+   "drug": "gentamicin",
+   "n": 101,
+   "n_resistant": 1,
+   "pct_resistant": 1.0
+  },
+  {
+   "species": "KLEBSIELLA OXYTOCA",
+   "drug": "piperacillin-tazobactam",
+   "n": 100,
+   "n_resistant": 9,
+   "pct_resistant": 9.0
+  },
+  {
+   "species": "STREPTOCOCCUS PNEUMONIAE",
+   "drug": "levofloxacin",
+   "n": 94,
+   "n_resistant": 1,
+   "pct_resistant": 1.1
+  },
+  {
+   "species": "STREPTOCOCCUS PNEUMONIAE",
+   "drug": "vancomycin",
+   "n": 94,
+   "n_resistant": 0,
+   "pct_resistant": 0.0
+  },
+  {
+   "species": "STREPTOCOCCUS PNEUMONIAE",
+   "drug": "erythromycin",
+   "n": 94,
+   "n_resistant": 55,
+   "pct_resistant": 58.5
+  },
+  {
+   "species": "ESCHERICHIA COLI",
+   "drug": "amikacin",
+   "n": 93,
+   "n_resistant": 3,
+   "pct_resistant": 3.2
+  },
+  {
+   "species": "STREPTOCOCCUS PNEUMONIAE",
+   "drug": "tetracycline",
+   "n": 90,
+   "n_resistant": 35,
+   "pct_resistant": 38.9
+  },
+  {
+   "species": "ACINETOBACTER BAUMANNII COMPLEX",
+   "drug": "trimethoprim-sulfamethoxazole",
+   "n": 89,
+   "n_resistant": 24,
+   "pct_resistant": 27.0
+  },
+  {
+   "species": "ACINETOBACTER BAUMANNII COMPLEX",
+   "drug": "ciprofloxacin",
+   "n": 88,
+   "n_resistant": 28,
+   "pct_resistant": 31.8
+  },
+  {
+   "species": "ACINETOBACTER BAUMANNII COMPLEX",
+   "drug": "levofloxacin",
+   "n": 88,
+   "n_resistant": 28,
+   "pct_resistant": 31.8
+  },
+  {
+   "species": "ACINETOBACTER BAUMANNII COMPLEX",
+   "drug": "meropenem",
+   "n": 87,
+   "n_resistant": 20,
+   "pct_resistant": 23.0
+  },
+  {
+   "species": "ACINETOBACTER BAUMANNII COMPLEX",
+   "drug": "ampicillin-sulbactam",
+   "n": 87,
+   "n_resistant": 4,
+   "pct_resistant": 4.6
+  },
+  {
+   "species": "ACINETOBACTER BAUMANNII COMPLEX",
+   "drug": "tobramycin",
+   "n": 86,
+   "n_resistant": 8,
+   "pct_resistant": 9.3
+  },
+  {
+   "species": "STREPTOCOCCUS PNEUMONIAE",
+   "drug": "trimethoprim-sulfamethoxazole",
+   "n": 84,
+   "n_resistant": 22,
+   "pct_resistant": 26.2
+  },
+  {
+   "species": "STREPTOCOCCUS PNEUMONIAE",
+   "drug": "ceftriaxone",
+   "n": 83,
+   "n_resistant": 1,
+   "pct_resistant": 1.2
+  },
+  {
+   "species": "ACINETOBACTER BAUMANNII COMPLEX",
+   "drug": "gentamicin",
+   "n": 82,
+   "n_resistant": 9,
+   "pct_resistant": 11.0
+  },
+  {
+   "species": "ACINETOBACTER BAUMANNII COMPLEX",
+   "drug": "cefepime",
+   "n": 81,
+   "n_resistant": 24,
+   "pct_resistant": 29.6
+  },
+  {
+   "species": "STENOTROPHOMONAS MALTOPHILIA",
+   "drug": "levofloxacin",
+   "n": 79,
+   "n_resistant": 7,
+   "pct_resistant": 8.9
+  },
+  {
+   "species": "ENTEROCOCCUS FAECALIS",
+   "drug": "penicillin",
+   "n": 78,
+   "n_resistant": 1,
+   "pct_resistant": 1.3
+  },
+  {
+   "species": "KLEBSIELLA OXYTOCA",
+   "drug": "ampicillin-sulbactam",
+   "n": 77,
+   "n_resistant": 15,
+   "pct_resistant": 19.5
+  },
+  {
+   "species": "ACINETOBACTER BAUMANNII COMPLEX",
+   "drug": "piperacillin-tazobactam",
+   "n": 75,
+   "n_resistant": 17,
+   "pct_resistant": 22.7
+  },
+  {
+   "species": "KLEBSIELLA PNEUMONIAE",
+   "drug": "amikacin",
+   "n": 74,
+   "n_resistant": 3,
+   "pct_resistant": 4.1
+  },
+  {
+   "species": "KLEBSIELLA PNEUMONIAE",
+   "drug": "nitrofurantoin",
+   "n": 73,
+   "n_resistant": 22,
+   "pct_resistant": 30.1
+  },
+  {
+   "species": "ACINETOBACTER BAUMANNII COMPLEX",
+   "drug": "ceftazidime",
+   "n": 69,
+   "n_resistant": 24,
+   "pct_resistant": 34.8
+  },
+  {
+   "species": "STREPTOCOCCUS ANGINOSUS (MILLERI) GROUP",
+   "drug": "erythromycin",
+   "n": 61,
+   "n_resistant": 17,
+   "pct_resistant": 27.9
+  },
+  {
+   "species": "STREPTOCOCCUS ANGINOSUS (MILLERI) GROUP",
+   "drug": "vancomycin",
+   "n": 61,
+   "n_resistant": 0,
+   "pct_resistant": 0.0
+  },
+  {
+   "species": "STREPTOCOCCUS ANGINOSUS (MILLERI) GROUP",
+   "drug": "clindamycin",
+   "n": 59,
+   "n_resistant": 14,
+   "pct_resistant": 23.7
+  },
+  {
+   "species": "PSEUDOMONAS AERUGINOSA",
+   "drug": "amikacin",
+   "n": 58,
+   "n_resistant": 7,
+   "pct_resistant": 12.1
+  },
+  {
+   "species": "CITROBACTER FREUNDII COMPLEX",
+   "drug": "ceftriaxone",
+   "n": 55,
+   "n_resistant": 16,
+   "pct_resistant": 29.1
+  },
+  {
+   "species": "CITROBACTER FREUNDII COMPLEX",
+   "drug": "meropenem",
+   "n": 55,
+   "n_resistant": 2,
+   "pct_resistant": 3.6
+  },
+  {
+   "species": "CITROBACTER FREUNDII COMPLEX",
+   "drug": "trimethoprim-sulfamethoxazole",
+   "n": 55,
+   "n_resistant": 6,
+   "pct_resistant": 10.9
+  },
+  {
+   "species": "CITROBACTER FREUNDII COMPLEX",
+   "drug": "gentamicin",
+   "n": 55,
+   "n_resistant": 5,
+   "pct_resistant": 9.1
+  },
+  {
+   "species": "STREPTOCOCCUS ANGINOSUS (MILLERI) GROUP",
+   "drug": "penicillin",
+   "n": 54,
+   "n_resistant": 0,
+   "pct_resistant": 0.0
+  },
+  {
+   "species": "CITROBACTER FREUNDII COMPLEX",
+   "drug": "ceftazidime",
+   "n": 54,
+   "n_resistant": 15,
+   "pct_resistant": 27.8
+  },
+  {
+   "species": "CITROBACTER FREUNDII COMPLEX",
+   "drug": "ciprofloxacin",
+   "n": 54,
+   "n_resistant": 5,
+   "pct_resistant": 9.3
+  },
+  {
+   "species": "ENTEROCOCCUS FAECALIS",
+   "drug": "daptomycin",
+   "n": 54,
+   "n_resistant": 0,
+   "pct_resistant": 0.0
+  },
+  {
+   "species": "CITROBACTER FREUNDII COMPLEX",
+   "drug": "tobramycin",
+   "n": 54,
+   "n_resistant": 3,
+   "pct_resistant": 5.6
+  },
+  {
+   "species": "CITROBACTER FREUNDII COMPLEX",
+   "drug": "piperacillin-tazobactam",
+   "n": 53,
+   "n_resistant": 9,
+   "pct_resistant": 17.0
+  },
+  {
+   "species": "CITROBACTER FREUNDII COMPLEX",
+   "drug": "cefepime",
+   "n": 52,
+   "n_resistant": 9,
+   "pct_resistant": 17.3
+  },
+  {
+   "species": "CITROBACTER KOSERI",
+   "drug": "ciprofloxacin",
+   "n": 50,
+   "n_resistant": 2,
+   "pct_resistant": 4.0
+  },
+  {
+   "species": "CITROBACTER KOSERI",
+   "drug": "meropenem",
+   "n": 50,
+   "n_resistant": 0,
+   "pct_resistant": 0.0
+  },
+  {
+   "species": "CITROBACTER KOSERI",
+   "drug": "gentamicin",
+   "n": 50,
+   "n_resistant": 1,
+   "pct_resistant": 2.0
+  },
+  {
+   "species": "CITROBACTER KOSERI",
+   "drug": "ceftazidime",
+   "n": 50,
+   "n_resistant": 3,
+   "pct_resistant": 6.0
+  },
+  {
+   "species": "CITROBACTER KOSERI",
+   "drug": "ceftriaxone",
+   "n": 50,
+   "n_resistant": 3,
+   "pct_resistant": 6.0
+  },
+  {
+   "species": "CITROBACTER KOSERI",
+   "drug": "cefepime",
+   "n": 50,
+   "n_resistant": 3,
+   "pct_resistant": 6.0
+  },
+  {
+   "species": "CITROBACTER KOSERI",
+   "drug": "trimethoprim-sulfamethoxazole",
+   "n": 50,
+   "n_resistant": 1,
+   "pct_resistant": 2.0
+  },
+  {
+   "species": "CITROBACTER KOSERI",
+   "drug": "tobramycin",
+   "n": 50,
+   "n_resistant": 1,
+   "pct_resistant": 2.0
+  },
+  {
+   "species": "PROTEUS MIRABILIS",
+   "drug": "cefazolin",
+   "n": 49,
+   "n_resistant": 47,
+   "pct_resistant": 95.9
+  },
+  {
+   "species": "CITROBACTER KOSERI",
+   "drug": "piperacillin-tazobactam",
+   "n": 48,
+   "n_resistant": 0,
+   "pct_resistant": 0.0
+  },
+  {
+   "species": "STREPTOCOCCUS ANGINOSUS (MILLERI) GROUP",
+   "drug": "ceftriaxone",
+   "n": 47,
+   "n_resistant": 0,
+   "pct_resistant": 0.0
+  }
+ ],
+ "vocabulary_organisms": [
+  {
+   "organism": "STAPHYLOCOCCUS AUREUS",
+   "index_isolates": 1395
+  },
+  {
+   "organism": "ESCHERICHIA COLI",
+   "index_isolates": 953
+  },
+  {
+   "organism": "PSEUDOMONAS AERUGINOSA",
+   "index_isolates": 703
+  },
+  {
+   "organism": "KLEBSIELLA PNEUMONIAE",
+   "index_isolates": 559
+  },
+  {
+   "organism": "ENTEROCOCCUS SP.",
+   "index_isolates": 497
+  },
+  {
+   "organism": "STENOTROPHOMONAS MALTOPHILIA",
+   "index_isolates": 251
+  },
+  {
+   "organism": "ENTEROBACTER CLOACAE COMPLEX",
+   "index_isolates": 234
+  },
+  {
+   "organism": "SERRATIA MARCESCENS",
+   "index_isolates": 193
+  },
+  {
+   "organism": "PROTEUS MIRABILIS",
+   "index_isolates": 190
+  },
+  {
+   "organism": "ENTEROCOCCUS FAECIUM",
+   "index_isolates": 189
+  },
+  {
+   "organism": "STREPTOCOCCUS PNEUMONIAE",
+   "index_isolates": 133
+  },
+  {
+   "organism": "ENTEROCOCCUS FAECALIS",
+   "index_isolates": 119
+  },
+  {
+   "organism": "ENTEROBACTER AEROGENES",
+   "index_isolates": 117
+  },
+  {
+   "organism": "KLEBSIELLA OXYTOCA",
+   "index_isolates": 102
+  },
+  {
+   "organism": "ACINETOBACTER BAUMANNII COMPLEX",
+   "index_isolates": 89
+  },
+  {
+   "organism": "STREPTOCOCCUS ANGINOSUS (MILLERI) GROUP",
+   "index_isolates": 61
+  },
+  {
+   "organism": "CITROBACTER FREUNDII COMPLEX",
+   "index_isolates": 55
+  },
+  {
+   "organism": "CITROBACTER KOSERI",
+   "index_isolates": 50
+  },
+  {
+   "organism": "STAPHYLOCOCCUS EPIDERMIDIS",
+   "index_isolates": 33
+  },
+  {
+   "organism": "MORGANELLA MORGANII",
+   "index_isolates": 31
+  },
+  {
+   "organism": "ACHROMOBACTER SP.",
+   "index_isolates": 29
+  },
+  {
+   "organism": "ACINETOBACTER BAUMANNII",
+   "index_isolates": 26
+  },
+  {
+   "organism": "BURKHOLDERIA CEPACIA GROUP",
+   "index_isolates": 18
+  },
+  {
+   "organism": "CORYNEBACTERIUM SPECIES (DIPHTHEROIDS)",
+   "index_isolates": 14
+  },
+  {
+   "organism": "HAFNIA ALVEI",
+   "index_isolates": 14
+  },
+  {
+   "organism": "NON-FERMENTER, NOT PSEUDOMONAS AERUGINOSA",
+   "index_isolates": 12
+  },
+  {
+   "organism": "BETA STREPTOCOCCUS GROUP B",
+   "index_isolates": 11
+  },
+  {
+   "organism": "ACINETOBACTER SP.",
+   "index_isolates": 10
+  }
+ ],
+ "vocabulary_drugs": [
+  {
+   "drug": "gentamicin",
+   "instances": 4857
+  },
+  {
+   "drug": "trimethoprim-sulfamethoxazole",
+   "instances": 4568
+  },
+  {
+   "drug": "meropenem",
+   "instances": 3443
+  },
+  {
+   "drug": "ciprofloxacin",
+   "instances": 3421
+  },
+  {
+   "drug": "ceftazidime",
+   "instances": 3389
+  },
+  {
+   "drug": "cefepime",
+   "instances": 3362
+  },
+  {
+   "drug": "tobramycin",
+   "instances": 3348
+  },
+  {
+   "drug": "piperacillin-tazobactam",
+   "instances": 3084
+  },
+  {
+   "drug": "ceftriaxone",
+   "instances": 2793
+  },
+  {
+   "drug": "ampicillin",
+   "instances": 1940
+  },
+  {
+   "drug": "levofloxacin",
+   "instances": 1848
+  },
+  {
+   "drug": "tetracycline",
+   "instances": 1818
+  },
+  {
+   "drug": "ampicillin-sulbactam",
+   "instances": 1715
+  },
+  {
+   "drug": "cefazolin",
+   "instances": 1689
+  },
+  {
+   "drug": "erythromycin",
+   "instances": 1601
+  },
+  {
+   "drug": "vancomycin",
+   "instances": 1546
+  },
+  {
+   "drug": "clindamycin",
+   "instances": 1495
+  },
+  {
+   "drug": "oxacillin",
+   "instances": 1438
+  },
+  {
+   "drug": "nitrofurantoin",
+   "instances": 1126
+  },
+  {
+   "drug": "penicillin",
+   "instances": 630
+  },
+  {
+   "drug": "rifampin",
+   "instances": 481
+  },
+  {
+   "drug": "linezolid",
+   "instances": 360
+  },
+  {
+   "drug": "amikacin",
+   "instances": 330
+  },
+  {
+   "drug": "daptomycin",
+   "instances": 211
+  },
+  {
+   "drug": "imipenem",
+   "instances": 69
+  },
+  {
+   "drug": "minocycline",
+   "instances": 31
+  },
+  {
+   "drug": "ceftazidime-avibactam",
+   "instances": 10
+  }
+ ],
+ "exposure_events_by_drug_and_source": [
+  {
+   "drug": "amikacin",
+   "source": "eMAR",
+   "exposure_events": 248
+  },
+  {
+   "drug": "amikacin",
+   "source": "inputevents",
+   "exposure_events": 45
+  },
+  {
+   "drug": "amoxicillin",
+   "source": "eMAR",
+   "exposure_events": 1850
+  },
+  {
+   "drug": "amoxicillin-clavulanate",
+   "source": "eMAR",
+   "exposure_events": 6483
+  },
+  {
+   "drug": "ampicillin",
+   "source": "eMAR",
+   "exposure_events": 13814
+  },
+  {
+   "drug": "ampicillin",
+   "source": "inputevents",
+   "exposure_events": 2476
+  },
+  {
+   "drug": "ampicillin-sulbactam",
+   "source": "eMAR",
+   "exposure_events": 19524
+  },
+  {
+   "drug": "ampicillin-sulbactam",
+   "source": "inputevents",
+   "exposure_events": 1130
+  },
+  {
+   "drug": "azithromycin",
+   "source": "eMAR",
+   "exposure_events": 15447
+  },
+  {
+   "drug": "azithromycin",
+   "source": "inputevents",
+   "exposure_events": 852
+  },
+  {
+   "drug": "aztreonam",
+   "source": "eMAR",
+   "exposure_events": 1886
+  },
+  {
+   "drug": "aztreonam",
+   "source": "inputevents",
+   "exposure_events": 345
+  },
+  {
+   "drug": "cefazolin",
+   "source": "eMAR",
+   "exposure_events": 48209
+  },
+  {
+   "drug": "cefazolin",
+   "source": "inputevents",
+   "exposure_events": 5544
+  },
+  {
+   "drug": "cefepime",
+   "source": "eMAR",
+   "exposure_events": 92599
+  },
+  {
+   "drug": "cefepime",
+   "source": "inputevents",
+   "exposure_events": 11727
+  },
+  {
+   "drug": "cefoxitin",
+   "source": "eMAR",
+   "exposure_events": 123
+  },
+  {
+   "drug": "cefpodoxime",
+   "source": "eMAR",
+   "exposure_events": 2307
+  },
+  {
+   "drug": "ceftaroline",
+   "source": "eMAR",
+   "exposure_events": 1866
+  },
+  {
+   "drug": "ceftaroline",
+   "source": "inputevents",
+   "exposure_events": 31
+  },
+  {
+   "drug": "ceftazidime",
+   "source": "eMAR",
+   "exposure_events": 21046
+  },
+  {
+   "drug": "ceftazidime",
+   "source": "inputevents",
+   "exposure_events": 1226
+  },
+  {
+   "drug": "ceftazidime-avibactam",
+   "source": "eMAR",
+   "exposure_events": 1225
+  },
+  {
+   "drug": "ceftolozane-tazobactam",
+   "source": "eMAR",
+   "exposure_events": 1156
+  },
+  {
+   "drug": "ceftriaxone",
+   "source": "eMAR",
+   "exposure_events": 45365
+  },
+  {
+   "drug": "ceftriaxone",
+   "source": "inputevents",
+   "exposure_events": 3122
+  },
+  {
+   "drug": "cefuroxime",
+   "source": "eMAR",
+   "exposure_events": 28
+  },
+  {
+   "drug": "cephalexin",
+   "source": "eMAR",
+   "exposure_events": 5246
+  },
+  {
+   "drug": "ciprofloxacin",
+   "source": "eMAR",
+   "exposure_events": 24039
+  },
+  {
+   "drug": "ciprofloxacin",
+   "source": "inputevents",
+   "exposure_events": 1797
+  },
+  {
+   "drug": "clarithromycin",
+   "source": "eMAR",
+   "exposure_events": 700
+  },
+  {
+   "drug": "clindamycin",
+   "source": "eMAR",
+   "exposure_events": 7089
+  },
+  {
+   "drug": "clindamycin",
+   "source": "inputevents",
+   "exposure_events": 935
+  },
+  {
+   "drug": "colistin-polymyxin",
+   "source": "eMAR",
+   "exposure_events": 120
+  },
+  {
+   "drug": "daptomycin",
+   "source": "eMAR",
+   "exposure_events": 6764
+  },
+  {
+   "drug": "daptomycin",
+   "source": "inputevents",
+   "exposure_events": 279
+  },
+  {
+   "drug": "doxycycline",
+   "source": "eMAR",
+   "exposure_events": 9700
+  },
+  {
+   "drug": "doxycycline",
+   "source": "inputevents",
+   "exposure_events": 229
+  },
+  {
+   "drug": "ertapenem",
+   "source": "eMAR",
+   "exposure_events": 369
+  },
+  {
+   "drug": "ertapenem",
+   "source": "inputevents",
+   "exposure_events": 11
+  },
+  {
+   "drug": "erythromycin",
+   "source": "eMAR",
+   "exposure_events": 2642
+  },
+  {
+   "drug": "erythromycin",
+   "source": "inputevents",
+   "exposure_events": 164
+  },
+  {
+   "drug": "fosfomycin",
+   "source": "eMAR",
+   "exposure_events": 80
+  },
+  {
+   "drug": "gentamicin",
+   "source": "eMAR",
+   "exposure_events": 1401
+  },
+  {
+   "drug": "gentamicin",
+   "source": "inputevents",
+   "exposure_events": 197
+  },
+  {
+   "drug": "imipenem",
+   "source": "eMAR",
+   "exposure_events": 952
+  },
+  {
+   "drug": "imipenem",
+   "source": "inputevents",
+   "exposure_events": 14
+  },
+  {
+   "drug": "levofloxacin",
+   "source": "eMAR",
+   "exposure_events": 7641
+  },
+  {
+   "drug": "levofloxacin",
+   "source": "inputevents",
+   "exposure_events": 710
+  },
+  {
+   "drug": "linezolid",
+   "source": "eMAR",
+   "exposure_events": 11204
+  },
+  {
+   "drug": "linezolid",
+   "source": "inputevents",
+   "exposure_events": 945
+  },
+  {
+   "drug": "meropenem",
+   "source": "eMAR",
+   "exposure_events": 55779
+  },
+  {
+   "drug": "meropenem",
+   "source": "inputevents",
+   "exposure_events": 5314
+  },
+  {
+   "drug": "metronidazole",
+   "source": "eMAR",
+   "exposure_events": 96932
+  },
+  {
+   "drug": "metronidazole",
+   "source": "inputevents",
+   "exposure_events": 8133
+  },
+  {
+   "drug": "minocycline",
+   "source": "eMAR",
+   "exposure_events": 792
+  },
+  {
+   "drug": "moxifloxacin",
+   "source": "eMAR",
+   "exposure_events": 328
+  },
+  {
+   "drug": "nafcillin",
+   "source": "eMAR",
+   "exposure_events": 12885
+  },
+  {
+   "drug": "nafcillin",
+   "source": "inputevents",
+   "exposure_events": 1683
+  },
+  {
+   "drug": "nitrofurantoin",
+   "source": "eMAR",
+   "exposure_events": 2556
+  },
+  {
+   "drug": "ofloxacin",
+   "source": "eMAR",
+   "exposure_events": 169
+  },
+  {
+   "drug": "oxacillin",
+   "source": "eMAR",
+   "exposure_events": 112
+  },
+  {
+   "drug": "penicillin",
+   "source": "eMAR",
+   "exposure_events": 2495
+  },
+  {
+   "drug": "penicillin",
+   "source": "inputevents",
+   "exposure_events": 159
+  },
+  {
+   "drug": "piperacillin",
+   "source": "inputevents",
+   "exposure_events": 4042
+  },
+  {
+   "drug": "piperacillin-tazobactam",
+   "source": "eMAR",
+   "exposure_events": 71704
+  },
+  {
+   "drug": "piperacillin-tazobactam",
+   "source": "inputevents",
+   "exposure_events": 9523
+  },
+  {
+   "drug": "rifampin",
+   "source": "eMAR",
+   "exposure_events": 2790
+  },
+  {
+   "drug": "rifampin",
+   "source": "inputevents",
+   "exposure_events": 81
+  },
+  {
+   "drug": "telavancin",
+   "source": "eMAR",
+   "exposure_events": 11
+  },
+  {
+   "drug": "tetracycline",
+   "source": "eMAR",
+   "exposure_events": 601
+  },
+  {
+   "drug": "tigecycline",
+   "source": "eMAR",
+   "exposure_events": 670
+  },
+  {
+   "drug": "tigecycline",
+   "source": "inputevents",
+   "exposure_events": 88
+  },
+  {
+   "drug": "tobramycin",
+   "source": "eMAR",
+   "exposure_events": 1426
+  },
+  {
+   "drug": "tobramycin",
+   "source": "inputevents",
+   "exposure_events": 240
+  },
+  {
+   "drug": "trimethoprim-sulfamethoxazole",
+   "source": "eMAR",
+   "exposure_events": 26578
+  },
+  {
+   "drug": "trimethoprim-sulfamethoxazole",
+   "source": "inputevents",
+   "exposure_events": 763
+  },
+  {
+   "drug": "vancomycin",
+   "source": "eMAR",
+   "exposure_events": 167146
+  },
+  {
+   "drug": "vancomycin",
+   "source": "inputevents",
+   "exposure_events": 20781
+  }
+ ],
+ "unmapped_result_antibiotic_names": [
+  {
+   "name": "FLUCONAZOLE",
+   "rows": 100
+  },
+  {
+   "name": "CASPOFUNGIN",
+   "rows": 34
+  },
+  {
+   "name": "CEFIDEROCOL",
+   "rows": 26
+  },
+  {
+   "name": "MICAFUNGIN",
+   "rows": 17
+  },
+  {
+   "name": "OMADACYCLINE",
+   "rows": 12
+  }
+ ],
+ "feature_names_tabular": [
+  "age",
+  "male",
+  "log_hours_since_adm",
+  "icu_seq",
+  "vit_hr",
+  "vit_hr_missing",
+  "vit_sbp",
+  "vit_sbp_missing",
+  "vit_mbp",
+  "vit_mbp_missing",
+  "vit_rr",
+  "vit_rr_missing",
+  "vit_temp",
+  "vit_temp_missing",
+  "vit_spo2",
+  "vit_spo2_missing",
+  "site_blood",
+  "site_urine",
+  "site_resp",
+  "org=ESCHERICHIA COLI",
+  "org=STAPHYLOCOCCUS AUREUS",
+  "org=KLEBSIELLA PNEUMONIAE",
+  "org=PSEUDOMONAS AERUGINOSA",
+  "org=ENTEROBACTER CLOACAE COMPLEX",
+  "org=PROTEUS MIRABILIS",
+  "org=ENTEROCOCCUS SP.",
+  "org=SERRATIA MARCESCENS",
+  "org=KLEBSIELLA OXYTOCA",
+  "org=ENTEROBACTER AEROGENES",
+  "org=ENTEROCOCCUS FAECIUM",
+  "org=ACINETOBACTER BAUMANNII COMPLEX",
+  "org=STREPTOCOCCUS PNEUMONIAE",
+  "org=CITROBACTER FREUNDII COMPLEX",
+  "org=ENTEROCOCCUS FAECALIS",
+  "org=CITROBACTER KOSERI",
+  "org=STENOTROPHOMONAS MALTOPHILIA",
+  "org=STREPTOCOCCUS ANGINOSUS (MILLERI) GROUP",
+  "org=MORGANELLA MORGANII",
+  "org=ACHROMOBACTER SP.",
+  "org=ACINETOBACTER BAUMANNII",
+  "org=STAPHYLOCOCCUS EPIDERMIDIS",
+  "org=NON-FERMENTER, NOT PSEUDOMONAS AERUGINOSA",
+  "org=HAFNIA ALVEI",
+  "org=KLEBSIELLA (RAOULTELLA) PLANTICOLA",
+  "org=ACINETOBACTER SP.",
+  "org=CHRYSEOBACTERIUM INDOLOGENES",
+  "org=ENTEROBACTER ASBURIAE",
+  "org=BURKHOLDERIA CEPACIA GROUP",
+  "org=PROTEUS VULGARIS",
+  "drug=gentamicin",
+  "drug=trimethoprim-sulfamethoxazole",
+  "drug=meropenem",
+  "drug=ciprofloxacin",
+  "drug=ceftazidime",
+  "drug=cefepime",
+  "drug=tobramycin",
+  "drug=piperacillin-tazobactam",
+  "drug=ceftriaxone",
+  "drug=ampicillin",
+  "drug=levofloxacin",
+  "drug=tetracycline",
+  "drug=ampicillin-sulbactam",
+  "drug=cefazolin",
+  "drug=erythromycin",
+  "drug=vancomycin",
+  "drug=clindamycin",
+  "drug=oxacillin",
+  "drug=nitrofurantoin",
+  "drug=penicillin",
+  "drug=rifampin",
+  "drug=linezolid",
+  "drug=amikacin",
+  "drug=daptomycin",
+  "drug=imipenem",
+  "n_doses_log",
+  "n_distinct_abx"
+ ],
+ "feature_names_graph": [
+  "org_drug_prior",
+  "exp_same_drug",
+  "exp_same_class",
+  "priorR_same_drug",
+  "priorR_same_class",
+  "priorR_same_org_drug",
+  "prior_same_org",
+  "n_prior_R_log",
+  "n_prior_isolates_log"
+ ]
+}

@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "ResistNet: graph-based antimicrobial resistance modelling from ICU electronic health records"
+authors:
+  - family-names: Pammi
+    given-names: Venkata Reddy
+    orcid: "https://orcid.org/0009-0003-2053-793X"
+    affiliation: "Koneru Lakshmaiah Education Foundation, Hyderabad, India"
+  - family-names: Subbarayudu
+    given-names: Yerragudipadu
+    affiliation: "Koneru Lakshmaiah Education Foundation, Hyderabad, India"
+license: MIT
